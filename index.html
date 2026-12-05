@@ -358,6 +358,59 @@ textarea.in { resize: vertical; min-height: 84px; }
   gap: 12px;
 }
 
+/* 상단 세그먼트 버튼 바 & 알약 필터 */
+.seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 5px;
+}
+@media (min-width: 560px) {
+  .seg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.seg button {
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.spot-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fpill {
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fpill[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
 /* 일정 탭: 날짜 선택 (9일 그리드) */
 .days {
   display: grid;
@@ -660,7 +713,7 @@ textarea.in { resize: vertical; min-height: 84px; }
   word-break: keep-all;
 }
 
-/* 준비물 탭 스타일 */
+/* 준비물 탭 스타일 (다른 메뉴와 통일된 카드·배지·일러스트 디자인) */
 .prog {
   height: 8px;
   border-radius: 99px;
@@ -674,23 +727,84 @@ textarea.in { resize: vertical; min-height: 84px; }
   width: 0%;
   background: var(--accent);
   border-radius: 99px;
+  transition: width .25s ease;
 }
-.group h3 {
-  font-size: 15.5px;
-  font-weight: 800;
+.pack-card {
+  border-left: 4px solid var(--c, var(--accent));
+}
+.pack-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--rule);
+}
+.pack-hd-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.pack-hd-left .stop-art {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+.pack-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.pack-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--c, var(--accent));
+  color: #fff;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.pack-hd h3 {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+.pack-stat {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.pack-stat.all-done {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
 }
 .item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  padding: 9px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--rule);
 }
 .item:last-child { border-bottom: 0; padding-bottom: 2px; }
 .item input[type="checkbox"] {
   width: 20px;
   height: 20px;
+  margin-top: 2px;
   accent-color: var(--accent);
   flex: none;
   cursor: pointer;
@@ -703,77 +817,65 @@ textarea.in { resize: vertical; min-height: 84px; }
   cursor: pointer;
   word-break: keep-all;
 }
+.item-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  font-weight: 700;
+  color: var(--fg);
+}
+.item-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.bag-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.bag-tag.carry {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+.bag-tag.checked {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  color: var(--muted);
+}
+.item input[type="checkbox"]:checked + label .item-title,
 .item input[type="checkbox"]:checked + label {
   text-decoration: line-through;
   color: var(--muted);
 }
-
-/* 정보 탭: 세그먼트 메뉴(4개 탭) + 일정별 관광지 가이드 + 식단표/환율/날씨 */
-.seg {
+.item input[type="checkbox"]:checked + label .item-sub {
+  opacity: .75;
+}
+.pack-add-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  padding: 5px;
+  grid-template-columns: 1fr;
+  gap: 8px;
 }
-.seg button {
-  min-height: 44px;
-  padding: 6px 8px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
-  word-break: keep-all;
-  cursor: pointer;
-  transition: background .15s ease, color .15s ease;
-}
-.seg button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--bg);
-  font-weight: 700;
+@media (min-width: 520px) {
+  .pack-add-grid {
+    grid-template-columns: 150px 1fr;
+  }
 }
 
-/* 핵심 명소 가이드 스타일 */
-.spot-filters {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.fpill {
-  min-height: 32px;
-  padding: 0 11px;
-  border-radius: 99px;
-  border: 1px solid var(--rule);
-  background: var(--surface);
-  color: var(--muted);
-  font-family: var(--f-mono);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.fpill[aria-pressed="true"] {
-  background: var(--fg);
-  color: var(--bg);
-  border-color: var(--fg);
-}
-.spot-day-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.spot-day-hd {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
+/* 정보 탭: 명소 가이드 */
+.spot-day-group { display: flex; flex-direction: column; gap: 10px; }
+.spot-day-hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .spot-day-badge {
-  padding: 3px 9px;
+  padding: 2px 9px;
   border-radius: 99px;
   background: var(--c, var(--accent));
   color: #fff;
@@ -781,10 +883,7 @@ textarea.in { resize: vertical; min-height: 84px; }
   font-size: 11px;
   font-weight: 600;
 }
-.spot-day-title {
-  font-size: 16px;
-  font-weight: 800;
-}
+.spot-day-title { font-size: 16px; font-weight: 800; }
 .spot-card {
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -794,145 +893,47 @@ textarea.in { resize: vertical; min-height: 84px; }
   flex-direction: column;
   gap: 10px;
 }
-.spot-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.spot-names h4 {
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.35;
-  word-break: keep-all;
-}
-.spot-en {
-  font-family: var(--f-mono);
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 2px;
-}
+.spot-head { display: flex; align-items: center; gap: 12px; }
+.spot-names h4 { font-size: 16px; font-weight: 800; word-break: keep-all; }
+.spot-en { font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin-top: 2px; }
 .spot-meta {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 8px;
-  padding: 10px;
+  padding: 10px 12px;
   border-radius: 10px;
   background: var(--bg);
 }
-.spot-meta dt {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--muted);
-}
-.spot-meta dd {
-  font-size: 13px;
-  font-weight: 600;
-  margin-top: 1px;
-  word-break: keep-all;
-}
-.spot-desc {
-  font-size: 13.5px;
-  line-height: 1.55;
-  word-break: keep-all;
-}
+.spot-meta dt { font-size: 11px; color: var(--muted); }
+.spot-meta dd { font-size: 13px; font-weight: 700; margin-top: 2px; word-break: keep-all; }
+.spot-desc { font-size: 13.5px; line-height: 1.55; word-break: keep-all; }
 .spot-tip {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--warn-fg);
   background: var(--warn-bg);
   padding: 8px 10px;
-  border-radius: 9px;
+  border-radius: 8px;
   line-height: 1.45;
   word-break: keep-all;
 }
 
-/* 식단표 & 로컬 간식·쇼핑 리스트 스타일 */
-.meal-card {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-left: 4px solid var(--c, var(--accent));
-  border-radius: 14px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.meal-hd {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.meal-day {
-  font-family: var(--f-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--c, var(--accent));
-}
-.meal-city {
-  font-size: 14.5px;
-  font-weight: 800;
-}
-.meal-rows {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 6px;
-}
-.meal-row {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 13.5px;
-  line-height: 1.45;
-  word-break: keep-all;
-}
-.meal-tag {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: var(--bg);
-  border: 1px solid var(--rule);
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--muted);
-}
-.meal-tag.sp {
-  background: var(--warn-bg);
-  border-color: transparent;
-  color: var(--warn-fg);
-}
-.shop-cat {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 1px 7px;
-  border-radius: 99px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 700;
-}
+/* 정보 탭: 식단표 & 일자/장소별 쇼핑 리스트 */
 .shop-group {
   background: var(--bg);
   border: 1px solid var(--rule);
   border-radius: 12px;
-  padding: 11px 12px;
+  padding: 10px 12px;
 }
 .shop-group-hd {
   display: flex;
   align-items: center;
   gap: 7px;
-  margin-bottom: 4px;
-  padding-bottom: 7px;
-  border-bottom: 1px dashed var(--rule);
   flex-wrap: wrap;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--rule);
+  margin-bottom: 4px;
 }
 .shop-group-badge {
-  display: inline-flex;
-  align-items: center;
   padding: 2px 8px;
   border-radius: 99px;
   background: var(--c, var(--accent));
@@ -944,16 +945,58 @@ textarea.in { resize: vertical; min-height: 84px; }
 .shop-group-title {
   font-size: 13.5px;
   font-weight: 800;
-  color: var(--fg);
   word-break: keep-all;
 }
-
-/* 환율 계산기 & 선택관광 합산 스타일 */
-.fx-box {
+.shop-cat {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.meal-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--c, var(--accent));
+  border-radius: 12px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
+.meal-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.meal-day { font-family: var(--f-mono); font-size: 12px; font-weight: 600; color: var(--c, var(--accent)); }
+.meal-city { font-size: 13px; font-weight: 700; color: var(--muted); }
+.meal-rows { display: flex; flex-direction: column; gap: 5px; }
+.meal-row { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; }
+.meal-tag {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.meal-tag.sp {
+  background: var(--warn-bg);
+  border-color: transparent;
+  color: var(--warn-fg);
+}
+
+/* 정보 탭: 환율 계산기 & 선택관광 합산기 */
+.fx-box { display: flex; flex-direction: column; gap: 12px; }
 .fx-row {
   display: flex;
   align-items: center;
@@ -964,41 +1007,24 @@ textarea.in { resize: vertical; min-height: 84px; }
   background: var(--bg);
   border: 1px solid var(--rule);
 }
-.fx-unit {
-  display: flex;
-  flex-direction: column;
-  min-width: 96px;
-}
-.fx-code {
-  font-family: var(--f-mono);
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--accent);
-}
-.fx-name {
-  font-size: 12px;
-  color: var(--muted);
-}
+.fx-unit { display: flex; flex-direction: column; min-width: 96px; }
+.fx-code { font-family: var(--f-mono); font-size: 15px; font-weight: 600; }
+.fx-name { font-size: 12px; color: var(--muted); }
 .fx-input {
   flex: 1;
   min-width: 0;
-  border: 0;
-  background: transparent;
   text-align: right;
   font-family: var(--f-mono);
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 600;
-  color: var(--fg);
-  outline: none;
+  border: 0;
+  background: transparent;
+  padding: 4px;
 }
-.fx-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
+.fx-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .fx-chip {
   min-height: 30px;
-  padding: 0 10px;
+  padding: 2px 10px;
   border-radius: 99px;
   border: 1px solid var(--rule);
   background: var(--surface);
@@ -1006,18 +1032,15 @@ textarea.in { resize: vertical; min-height: 84px; }
   font-size: 12px;
   cursor: pointer;
 }
-.fx-chip:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
+.fx-chip:hover { border-color: var(--accent); color: var(--accent); }
 .stepper {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   background: var(--bg);
   border: 1px solid var(--rule);
   border-radius: 99px;
-  padding: 3px 6px;
+  padding: 3px 8px;
 }
 .stepper button {
   width: 28px;
@@ -1025,7 +1048,7 @@ textarea.in { resize: vertical; min-height: 84px; }
   border-radius: 50%;
   border: 0;
   background: var(--surface);
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
 }
 .opt-item {
@@ -1035,21 +1058,11 @@ textarea.in { resize: vertical; min-height: 84px; }
   gap: 10px;
   padding: 10px 0;
   border-bottom: 1px solid var(--rule);
+  font-size: 13.5px;
 }
 .opt-item:last-child { border-bottom: 0; }
-.opt-left {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  min-width: 0;
-}
-.opt-left input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--accent);
-  margin-top: 2px;
-  cursor: pointer;
-}
+.opt-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.opt-left input { width: 19px; height: 19px; accent-color: var(--accent); flex: none; }
 .opt-sum {
   display: flex;
   justify-content: space-between;
@@ -1058,22 +1071,18 @@ textarea.in { resize: vertical; min-height: 84px; }
   padding: 12px 14px;
   border-radius: 12px;
   background: var(--accent-soft);
+  color: var(--accent);
   flex-wrap: wrap;
 }
-.opt-total {
-  font-family: var(--f-mono);
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--accent);
-}
+.opt-total { font-family: var(--f-mono); font-size: 20px; font-weight: 600; }
 
-/* 도시별 현재 날씨 카드 스타일 */
+/* 정보 탭: 도시별 현재 날씨 */
 .wx-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
 }
-@media (min-width: 580px) {
+@media (min-width: 560px) {
   .wx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .wx-card {
@@ -1096,12 +1105,8 @@ textarea.in { resize: vertical; min-height: 84px; }
   font-size: 26px;
   font-weight: 600;
   line-height: 1.1;
-  color: var(--accent);
 }
-.wx-meta {
-  font-size: 12.5px;
-  color: var(--muted);
-}
+.wx-meta { font-size: 12.5px; color: var(--muted); }
 .wx-fc {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1109,12 +1114,12 @@ textarea.in { resize: vertical; min-height: 84px; }
   padding-top: 8px;
   border-top: 1px dashed var(--rule);
   text-align: center;
+  font-size: 12px;
 }
 .wx-fc-item {
   background: var(--bg);
   border-radius: 8px;
   padding: 6px 4px;
-  font-size: 11.5px;
 }
 .wx-tip {
   font-size: 12px;
@@ -1122,26 +1127,25 @@ textarea.in { resize: vertical; min-height: 84px; }
   background: var(--warn-bg);
   padding: 6px 9px;
   border-radius: 8px;
-  line-height: 1.4;
 }
 
-/* 하단 고정 탭 네비게이션 */
+/* 하단 고정 3탭 네비게이션 */
 .tabs {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 30;
+  z-index: 20;
   background: var(--surface);
   border-top: 1px solid var(--rule);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
 }
 .tabs .wrap {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  padding-block: 7px;
+  gap: 4px;
+  padding-top: 6px;
+  padding-bottom: 6px;
 }
 .tab-btn {
   display: flex;
@@ -1151,7 +1155,7 @@ textarea.in { resize: vertical; min-height: 84px; }
   gap: 2px;
   min-height: 52px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   background: transparent;
   color: var(--muted);
   font-size: 13px;
@@ -1159,12 +1163,7 @@ textarea.in { resize: vertical; min-height: 84px; }
   cursor: pointer;
 }
 .tab-btn svg { width: 20px; height: 20px; }
-.tab-btn .ti {
-  font-family: var(--f-mono);
-  font-size: 9.5px;
-  letter-spacing: .08em;
-  opacity: .75;
-}
+.tab-btn .ti { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .08em; opacity: .75; }
 .tab-btn[aria-current="page"] {
   background: var(--accent-soft);
   color: var(--accent);
@@ -1173,11 +1172,11 @@ textarea.in { resize: vertical; min-height: 84px; }
 </head>
 <body>
 
-<!-- 상단 보딩패스 스타일 헤더 -->
+<!-- 상단 보딩패스 헤더 -->
 <header class="sign">
   <div class="wrap">
     <div class="sign-top">
-      <span class="route-badge">ICN ✈ IST · 7박 9일 가족 일주</span>
+      <span class="route-badge">ICN T2 ⇄ IST · 7박 9일</span>
       <div class="sign-right">
         <span class="dday-badge" id="dday">D-DAY</span>
         <button type="button" class="sign-edit-btn" id="trip-edit-btn" aria-expanded="false">정보 수정</button>
@@ -1187,45 +1186,47 @@ textarea.in { resize: vertical; min-height: 84px; }
     <h1>HA's Family 튀르키예 일주</h1>
 
     <div class="sign-meta">
-      <p class="dates">2026.12.12(토) – 12.20(일)</p>
+      <p class="dates">2026. 12. 12 (토) – 12. 20 (일)</p>
       <div class="meta-chips">
-        <span class="meta-chip">7박 9일</span>
-        <span class="meta-chip">인천 T2 출·귀국</span>
-        <span class="meta-chip">국내선 2회</span>
+        <span class="meta-chip">9 DAYS</span>
+        <span class="meta-chip">7 NIGHTS</span>
+        <span class="meta-chip">FAMILY TOUR</span>
       </div>
     </div>
 
     <div class="trip-pass">
       <div class="pass-flights">
         <div class="pass-item">
-          <span class="pass-tag">✈ 가는 편 (인천 T2)</span>
+          <span class="pass-tag">가는 편 (인천 T2)</span>
           <span class="pass-val" id="v-out">12/12(토) 13:55 인천(ICN) → 20:05 이스탄불(IST) · 아시아나 OZ0551</span>
         </div>
         <div class="pass-item">
-          <span class="pass-tag ret">✈ 오는 편 (인천 T2)</span>
+          <span class="pass-tag ret">오는 편 (인천 T2)</span>
           <span class="pass-val" id="v-back">12/19(토) 21:55 이스탄불(IST) → 12/20(일) 13:55 인천(ICN) · 대한항공 KE0956</span>
         </div>
       </div>
 
       <div class="pass-stay">
         <div class="pass-item">
-          <span class="pass-tag stay">🏨 숙박 · 이동 요약</span>
+          <span class="pass-tag stay">숙박 · 이동</span>
           <span class="pass-val" id="v-hotel">전 일정 호텔 7박 (카파도키아 동굴 호텔 포함) · 국내선 2회 + 전용버스</span>
         </div>
         <span class="pass-tz">시차 -6시간 (한국보다 6시간 느림)</span>
       </div>
 
       <div class="trip-edit" id="trip-edit" hidden>
-        <div class="field">
-          <label for="f-out">가는 편 항공 정보</label>
-          <input class="in" id="f-out" type="text">
+        <div class="grid2">
+          <div class="field">
+            <label for="f-out">가는 편 항공 정보</label>
+            <input class="in" id="f-out" type="text">
+          </div>
+          <div class="field">
+            <label for="f-back">오는 편 항공 정보</label>
+            <input class="in" id="f-back" type="text">
+          </div>
         </div>
         <div class="field">
-          <label for="f-back">오는 편 항공 정보</label>
-          <input class="in" id="f-back" type="text">
-        </div>
-        <div class="field">
-          <label for="hotel">숙박 · 차량 요약 메모</label>
+          <label for="hotel">확정 호텔 · 인솔자 비상 메모</label>
           <input class="in" id="hotel" type="text">
         </div>
       </div>
@@ -1246,19 +1247,29 @@ textarea.in { resize: vertical; min-height: 84px; }
 
 <main class="wrap">
 
-  <!-- 탭 1: 일차별 상세 일정 -->
-  <section id="panel-plan" class="panel" aria-label="일차별 일정">
+  <!-- 탭 1: 일자별 여행 일정 -->
+  <section id="panel-plan" class="panel" aria-label="일차별 여행 일정">
     <div id="days" class="days" role="group" aria-label="여행 일차 선택"></div>
     <div id="day-detail"></div>
   </section>
 
   <!-- 탭 2: 준비물 체크리스트 -->
   <section id="panel-pack" class="panel" aria-label="여행 준비물" hidden>
+    <div class="seg" role="group" aria-label="준비물 보기 필터">
+      <button type="button" id="pview-all" aria-pressed="true">전체 준비물</button>
+      <button type="button" id="pview-todo" aria-pressed="false">미완료만 보기</button>
+      <button type="button" id="pview-carry" aria-pressed="false">기내 휴대 전용</button>
+      <button type="button" id="pview-checked" aria-pressed="false">위탁 수하물(15kg)</button>
+    </div>
+
+    <div id="pack-filters" class="spot-filters" role="group" aria-label="준비물 카테고리 필터"></div>
+
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
         <div>
-          <h2 class="h">가족 여행 준비물 체크리스트</h2>
-          <p class="kicker" id="pack-count" style="margin-top:2px">0 / 0 완료</p>
+          <p class="kicker">PACKING CHECKLIST · 7박 9일</p>
+          <h2 class="h" style="margin-top:2px">가족 여행 준비물 체크리스트</h2>
+          <p class="note" id="pack-count" style="margin-top:3px">0 / 0 완료</p>
         </div>
         <button type="button" class="btn ghost sm" id="pack-reset" data-armed="0">체크 모두 해제</button>
       </div>
@@ -1267,10 +1278,30 @@ textarea.in { resize: vertical; min-height: 84px; }
 
     <div id="pack-groups" class="panel"></div>
 
-    <form class="addrow" id="pack-form">
-      <input class="in" id="pack-new" type="text" placeholder="추가 준비물 입력 (예: 상비약, 접이식 포트)" aria-label="추가 준비물 입력">
-      <button class="btn" type="submit">추가</button>
-    </form>
+    <div class="card">
+      <h3 class="h" style="font-size:15.5px">준비물 직접 추가</h3>
+      <p class="note" style="margin-top:2px">카테고리와 메모를 함께 적어 우리 가족만의 체크리스트를 완성하세요.</p>
+      <form id="pack-form" style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+        <div class="pack-add-grid">
+          <select class="in" id="pack-cat" aria-label="준비물 카테고리 선택">
+            <option value="custom">직접 추가</option>
+            <option value="docs">서류 · 항공 · 돈</option>
+            <option value="wear">12월 방한 의류</option>
+            <option value="gear">신발 · 온천 · 투어</option>
+            <option value="tech">전자기기 · 통신</option>
+            <option value="care">세면 · 보습</option>
+            <option value="meds">상비약 · 간식</option>
+          </select>
+          <input class="in" id="pack-new" type="text" placeholder="준비물 이름 (예: 접이식 전기포트, 핫팩)" aria-label="추가 준비물 입력">
+        </div>
+        <div class="addrow">
+          <input class="in" id="pack-note" type="text" placeholder="세부 메모 (선택 · 예: 위탁수하물 15kg 안에 넣기)" aria-label="준비물 세부 메모">
+          <button class="btn" type="submit">추가</button>
+        </div>
+      </form>
+    </div>
+
+    <p class="tip"><b>수하물 핵심 체크:</b> ① 카파도키아(VF3170)·이즈미르(VF3069) 국내선 2회 탑승 시 위탁수하물 무료 한도는 <b>15kg</b>입니다. ② 보조배터리·전자담배·라이터는 위탁수하물에 넣을 수 없으니 반드시 <b>기내 가방</b>에 챙기세요.</p>
   </section>
 
   <!-- 탭 3: 여행 정보 (4개 하위 메뉴) -->
@@ -1683,7 +1714,7 @@ textarea.in { resize: vertical; min-height: 84px; }
         {
           t: '오후 1 · 세계유산', tag: '석회붕 · 고대도시', art: 'pamukkale',
           n: '파묵칼레 석회붕 & 고대도시 히에라폴리스 (Hierapolis)',
-          d: '자연이 빚어낸 순백색 계단식 온천 석회붕과 성스러운 도시의 대명사 고대 로마 유적 히에라폴리스를 둘러봐요.',
+          d: '자연이 빚어낸 순백색 계단식 온천 석회붕과 그 위쪽 고대 로마·비잔틴 온천 휴양 도시 히에라폴리스 유적을 둘러봐요.',
           maps: [
             { label: '파묵칼레 석회붕', q: 'Pamukkale Travertines' },
             { label: '히에라폴리스', q: 'Hierapolis Pamukkale' }
@@ -2119,44 +2150,99 @@ textarea.in { resize: vertical; min-height: 84px; }
     }
   ];
 
+  /* 2. 준비물 카테고리별 세부 체크리스트 (33개 디테일 항목) */
   var PACK = [
     {
-      g: '서류 · 항공 · 돈',
+      id: 'docs',
+      short: '서류·돈',
+      badge: 'DOCS & MONEY',
+      color: 'var(--l1)',
+      art: 'flight',
+      g: '서류 · 항공 · 결제',
       items: [
-        ['p1', '여권 (유효기간 입국일 기준 6개월 이상 확인)'],
-        ['p2', '항공권 E-티켓 · 여행자보험 증권 (국내선 위탁수하물 15kg 한도 주의)'],
-        ['p3', '여권 사본 및 여권용 사진 2매 (분실 대비)'],
-        ['p4', '유로(EUR) 또는 달러(USD) 현금 (선택관광·현지 경비용)'],
-        ['p5', '해외 결제 카드 (트래블월렛 등) + 소액 리라(TRY) 환전용 현금']
+        ['p1', '여권 (유효기간 입국일 기준 6개월 이상 확인)', 'carry', '기내 휴대', '12/12 인천 T2 출국 · 여권 서명란 자필 서명 확인'],
+        ['p2', '항공권 E-티켓 · 여행자보험 증권', 'carry', '기내 휴대', '출력본 1부 + 스마트폰 PDF 저장 (아시아나 OZ0551 / 대한항공 KE0956)'],
+        ['p3', '여권 사본 2부 & 여권용 사진 2매', 'carry', '분리 보관', '분실 대비 원본 여권과 다른 가방(캐리어·지갑)에 나누어 보관'],
+        ['p4', '유로(EUR) 현금 준비', 'carry', '기내 휴대', '선택관광(열기구 310€·지프 80€·야간 70€) 및 기사·가이드 경비용'],
+        ['p5', '해외 결제 카드 & 소액 리라(TRY)', 'carry', '기내 휴대', '트래블월렛·해외겸용 카드 + 공중화장실·시장 간식용 소액 리라'],
+        ['p20', '비상 연락처 & 확정 호텔 바우처 메모', 'all', '필수 확인', '인솔자·현지 가이드 연락처 및 주이스탄불 총영사관 번호 저장']
       ]
     },
     {
+      id: 'wear',
+      short: '방한의류',
+      badge: 'WINTER WEAR',
+      color: 'var(--l2)',
+      art: 'balloon',
       g: '12월 겨울 방한 의류',
       items: [
-        ['p6', '경량 패딩 또는 두꺼운 겨울 코트 (카파도키아·아피온 영하권 대비)'],
-        ['p7', '히트텍(내복) 및 겹쳐 입기 좋은 니트·플리스'],
-        ['p8', '목도리, 장갑, 방한 모자(비니) — 열기구·해협 크루즈 필수'],
-        ['p9', '접이식 우산 또는 방수 바람막이 (12월 이스탄불 겨울비 대비)'],
-        ['p10', '모스크 입장용 스카프(여성) 및 무릎 아래 긴바지·긴치마']
+        ['p6', '두꺼운 패딩 또는 방풍 겨울 코트', 'all', '방한 필수', '카파도키아·아피온 영하권 및 이스탄불 겨울 바닷바람 대비'],
+        ['p7', '히트텍(기능성 내복) 상·하의 2~3벌', 'checked', '위탁 15kg', '새벽 열기구 탑승 및 야외 유적지 장시간 관람 시 체온 유지'],
+        ['p21', '겹쳐 입기 좋은 니트 · 플리스 · 경량 패딩', 'checked', '위탁 15kg', '안탈리아(15°C 안팎)↔카파도키아(영하권) 큰 지역별 기온 차 조절'],
+        ['p8', '목도리 · 방한 장갑 · 털모자(비니)', 'carry', '방한 필수', '열기구 상공과 보스포러스 전세선 갑판에서 체감온도 급강하'],
+        ['p10', '모스크 입장용 스카프(여성) & 긴 하의', 'carry', '사원 입장', '블루 모스크 · 성 소피아 성당 내부 관람 시 복장 규정 필수'],
+        ['p9', '접이식 우산 또는 방수 바람막이', 'checked', '위탁 15kg', '12월 이스탄불 및 해안 도시 겨울비·강풍 대비'],
+        ['p22', '여분 속옷 · 수면양말 · 실내복', 'checked', '위탁 15kg', '동굴 호텔·온천 호텔 객실용 편한 실내복과 보온 양말']
       ]
     },
     {
-      g: '신발 · 온천 · 투어 용품',
+      id: 'gear',
+      short: '신발·온천',
+      badge: 'SHOES & SPA',
+      color: 'var(--l5)',
+      art: 'pamukkale',
+      g: '신발 · 온천 · 특수 투어 용품',
       items: [
-        ['p11', '바닥이 미끄럽지 않고 발 편한 운동화·트레킹화'],
-        ['p12', '수영복 및 수모 (아피온·파묵칼레 온천 호텔 이용 시)'],
-        ['p13', '작은 수건 및 여분 양말 (파묵칼레 석회붕 맨발 체험 후 발 닦기용)'],
-        ['p14', '장거리 버스 이동용 목베개 · 안대 · 슬리퍼']
+        ['p11', '바닥 접지력 좋은 편한 운동화 · 트레킹화', 'all', '착용 추천', '에페소 대리석 바닥·안탈리아 자갈길·파샤바 흙길 보행 필수'],
+        ['p12', '수영복 & 수모 (방수팩 포함)', 'checked', '온천 필수', '3일차 아피온 온천호텔 & 5일차 파묵칼레 온천호텔 수영장 이용'],
+        ['p13', '작은 스포츠 타월 & 여분 두꺼운 양말', 'carry', '석회붕 필수', '5일차 파묵칼레 석회붕 맨발 체험 직후 젖은 발을 닦고 바로 착용'],
+        ['p14', '장거리 이동용 목베개 · 수면안대 · 슬리퍼', 'carry', '기내·버스', '직항 비행(10~12시간) 및 아나톨리아 장거리 전용버스 휴식용'],
+        ['p23', '접이식 보조가방(폴딩백) & 압축파우치', 'checked', '쇼핑 대비', '그랜드 바자르·마트 쇼핑 후 귀국 짐 분리 및 15kg 무게 조절']
       ]
     },
     {
-      g: '전자기기 · 위생 · 상비약',
+      id: 'tech',
+      short: '전자기기',
+      badge: 'TECH & POWER',
+      color: 'var(--l7)',
+      art: 'airport',
+      g: '전자기기 · 통신 · 촬영',
       items: [
-        ['p15', '220V 충전기 · 멀티어댑터 · 보조배터리 (반드시 기내 휴대)'],
-        ['p16', '로밍 또는 튀르키예 eSIM 설정 완료'],
-        ['p17', '고보습 크림, 립밤, 선크림, 선글라스 (건조한 고원·지중해 햇살)'],
-        ['p18', '상비약 (멀미약, 감기약, 소화제, 지사제, 진통제, 밴드)'],
-        ['p19', '물티슈, 휴대용 티슈 (공중화장실 이용 시 유용)']
+        ['p15', '220V 충전기 & 멀티탭 · 어댑터', 'checked', '위탁 15kg', '튀르키예는 한국과 같은 220V(C/F타입) 사용, 다포트 충전기 추천'],
+        ['p24', '대용량 보조배터리 (1~2개)', 'carry', '기내 전용', '항공 보안 규정상 위탁수하물 절대 불가! 반드시 기내 가방에 휴대'],
+        ['p16', '튀르키예 eSIM 등록 또는 해외 로밍', 'carry', '출국 전', '출국 전 한국에서 QR 등록 완료 (구글 지도·환율 확인용 데이터)'],
+        ['p25', '충전 케이블 · 셀카봉 · 미니 삼각대', 'checked', '위탁 15kg', '열기구·석회붕 가족 단체 사진 및 전용버스 내 충전용']
+      ]
+    },
+    {
+      id: 'care',
+      short: '세면·보습',
+      badge: 'CARE & SKIN',
+      color: 'var(--l4)',
+      art: 'spa',
+      g: '세면 · 보습 · 위생용품',
+      items: [
+        ['p17', '고보습 수분크림 · 립밤 · 핸드크림', 'checked', '보습 필수', '아나톨리아 고원 지대와 동굴 호텔의 건조한 실내 공기 대비'],
+        ['p26', '선크림 & 선글라스', 'carry', '자외선 차단', '파묵칼레 하얀 석회붕 반사광 및 안탈리아 지중해 겨울 햇살 차단'],
+        ['p27', '개인 칫솔 · 치약 · 폼클렌징 · 면도기', 'checked', '위탁 15kg', '튀르키예 현지 호텔은 일회용 칫솔·치약이 비치되지 않은 곳이 많음'],
+        ['p28', '여행용 샴푸 · 린스 · 바디워시 · 빗', 'checked', '위탁 15kg', '온천욕 후 모발·피부 케어를 위한 개인 세면도구 지참 권장'],
+        ['p19', '휴대용 물티슈 · 티슈 · 손소독제', 'carry', '가방 휴대', '장거리 버스 휴게소 및 유적지 공중화장실 이용 시 필수']
+      ]
+    },
+    {
+      id: 'meds',
+      short: '상비약·간식',
+      badge: 'HEALTH & SNACK',
+      color: 'var(--l6)',
+      art: 'food',
+      g: '가족 상비약 · 비상 간식',
+      items: [
+        ['p18', '종합감기약 · 해열진통제 · 인후스프레이', 'checked', '상비약', '큰 일교차 및 건조한 겨울 공기로 인한 목감기·몸살 예방'],
+        ['p29', '소화제 · 지사제 · 유산균 · 위장약', 'checked', '상비약', '향신료·육류 위주 현지 식사 및 물갈이 배탈 대비'],
+        ['p30', '멀미약 (붙이는 패치 또는 마시는 약)', 'carry', '버스 필수', '카파도키아~콘야~아피온~안탈리아 장거리 전용버스 이동 대비'],
+        ['p31', '밴드 · 상처 연고 · 습윤밴드 · 동전파스', 'checked', '상비약', '많이 걷는 고대 유적지 투어 후 발 물집 및 다리 피로 케어'],
+        ['p32', '개인 처방약 (혈압약 · 당뇨약 등)', 'carry', '기내 전용', '수하물 지연에 대비해 여행 일수+여유분까지 기내 가방에 휴대'],
+        ['p33', '소포장 컵라면 · 볶음김치 · 누룽지 · 믹스커피', 'checked', '위탁 15kg', '현지식이 물릴 때 호텔 객실 야식·조식 보조용 (액체·튜브류 위탁)']
       ]
     }
   ];
@@ -2269,6 +2355,8 @@ textarea.in { resize: vertical; min-height: 84px; }
   var curTab = 'plan';
   var curDay = 0;
   var moveOpen = true;
+  var curPackMode = 'all';
+  var curPackCat = 'all';
   var curInfoSub = 'spots';
   var curSpotDay = 0;
 
@@ -2458,52 +2546,197 @@ textarea.in { resize: vertical; min-height: 84px; }
     });
   }
 
-  /* 2. 준비물 렌더링 */
-  function updatePackProgress() {
-    var ids = [];
-    PACK.forEach(function (g) { g.items.forEach(function (it) { ids.push(it[0]); }); });
-    state.pack.custom.forEach(function (c) { ids.push(c.id); });
-    var done = ids.filter(function (id) { return state.pack.done[id]; }).length;
-    $('pack-count').textContent = done + ' / ' + ids.length + ' 완료';
-    $('pack-bar').style.width = (ids.length ? (done / ids.length) * 100 : 0) + '%';
-  }
-  function packRow(id, text, removable) {
-    var cb = h('input', {
-      type: 'checkbox', id: 'pk-' + id,
-      onchange: function (e) { state.pack.done[id] = e.target.checked; save(); updatePackProgress(); }
+  /* 2. 준비물 렌더링 (필터 + 카테고리 카드 + 세부 메모 + 진행률) */
+  function getAllPackEntries() {
+    var list = [];
+    PACK.forEach(function (g) {
+      g.items.forEach(function (it) {
+        list.push({ id: it[0], text: it[1], bag: it[2], tag: it[3], note: it[4], cat: g.id });
+      });
     });
-    cb.checked = !!state.pack.done[id];
-    return h('li', { class: 'item' }, cb, h('label', { for: 'pk-' + id, text: text }),
-      removable ? h('button', {
-        type: 'button', class: 'rm', 'aria-label': text + ' 삭제',
-        onclick: function () {
-          state.pack.custom = state.pack.custom.filter(function (c) { return c.id !== id; });
-          delete state.pack.done[id]; save(); renderPack();
-        }
-      }, '삭제') : null);
+    state.pack.custom.forEach(function (c) {
+      list.push({
+        id: c.id,
+        text: c.text,
+        bag: 'all',
+        tag: '직접 추가',
+        note: c.note || '직접 추가한 준비물이에요.',
+        cat: c.cat || 'custom'
+      });
+    });
+    return list;
   }
+  function updatePackProgress() {
+    var all = getAllPackEntries();
+    var done = all.filter(function (it) { return !!state.pack.done[it.id]; }).length;
+    var pct = all.length ? Math.round((done / all.length) * 100) : 0;
+    $('pack-count').textContent = done + ' / ' + all.length + ' 완료 (' + pct + '%) · 남은 항목 ' + (all.length - done) + '개';
+    $('pack-bar').style.width = pct + '%';
+  }
+  function matchPackFilter(item) {
+    if (curPackMode === 'todo' && state.pack.done[item.id]) return false;
+    if (curPackMode === 'carry' && item.bag !== 'carry') return false;
+    if (curPackMode === 'checked' && item.bag !== 'checked') return false;
+    return true;
+  }
+  function packRow(item, removable) {
+    var cb = h('input', {
+      type: 'checkbox', id: 'pk-' + item.id,
+      onchange: function (e) {
+        state.pack.done[item.id] = e.target.checked;
+        save();
+        renderPack();
+      }
+    });
+    cb.checked = !!state.pack.done[item.id];
+    var tagCls = 'bag-tag' + (item.bag === 'carry' ? ' carry' : (item.bag === 'checked' ? ' checked' : ''));
+    return h('li', { class: 'item' },
+      cb,
+      h('label', { for: 'pk-' + item.id },
+        h('span', { class: 'item-title' },
+          h('span', { text: item.text }),
+          item.tag ? h('span', { class: tagCls, text: item.tag }) : null
+        ),
+        item.note ? h('span', { class: 'item-sub', text: item.note }) : null
+      ),
+      removable ? h('button', {
+        type: 'button', class: 'rm', 'aria-label': item.text + ' 삭제',
+        onclick: function () {
+          state.pack.custom = state.pack.custom.filter(function (c) { return c.id !== item.id; });
+          delete state.pack.done[item.id];
+          save();
+          renderPack();
+        }
+      }, '삭제') : null
+    );
+  }
+  function switchPackMode(mode) {
+    curPackMode = mode;
+    ['all', 'todo', 'carry', 'checked'].forEach(function (m) {
+      var btn = $('pview-' + m);
+      if (btn) btn.setAttribute('aria-pressed', String(m === mode));
+    });
+    renderPack();
+  }
+  ['all', 'todo', 'carry', 'checked'].forEach(function (m) {
+    var btn = $('pview-' + m);
+    if (btn) btn.addEventListener('click', function () { switchPackMode(m); });
+  });
   function renderPack() {
+    var filters = $('pack-filters');
+    filters.textContent = '';
+    var catOpts = [{ v: 'all', label: '전체 보기' }].concat(PACK.map(function (g) {
+      return { v: g.id, label: g.short };
+    }));
+    if (state.pack.custom.some(function (c) { return !c.cat || c.cat === 'custom'; })) {
+      catOpts.push({ v: 'custom', label: '직접 추가' });
+    }
+    catOpts.forEach(function (opt) {
+      filters.append(h('button', {
+        type: 'button', class: 'fpill', 'aria-pressed': String(curPackCat === opt.v),
+        text: opt.label,
+        onclick: function () { curPackCat = opt.v; renderPack(); }
+      }));
+    });
+
     var root = $('pack-groups');
     root.textContent = '';
+    var shownCards = 0;
+
     PACK.forEach(function (g) {
+      if (curPackCat !== 'all' && curPackCat !== g.id) return;
+      var groupItems = g.items.map(function (it) {
+        return { id: it[0], text: it[1], bag: it[2], tag: it[3], note: it[4], removable: false };
+      }).concat(
+        state.pack.custom.filter(function (c) { return c.cat === g.id; }).map(function (c) {
+          return { id: c.id, text: c.text, bag: 'all', tag: '직접 추가', note: c.note || '직접 추가한 준비물이에요.', removable: true };
+        })
+      );
+
+      var totalInGroup = groupItems.length;
+      var doneInGroup = groupItems.filter(function (it) { return !!state.pack.done[it.id]; }).length;
+      var filtered = groupItems.filter(matchPackFilter);
+      if (!filtered.length) return;
+
+      shownCards++;
       var ul = h('ul');
-      g.items.forEach(function (it) { ul.append(packRow(it[0], it[1], false)); });
-      root.append(h('div', { class: 'card group' }, h('h3', { text: g.g }), ul));
+      filtered.forEach(function (it) { ul.append(packRow(it, it.removable)); });
+
+      root.append(h('div', { class: 'card pack-card', style: '--c:' + g.color },
+        h('div', { class: 'pack-hd' },
+          h('div', { class: 'pack-hd-left' },
+            makeArt(g.art),
+            h('div', { class: 'pack-title-wrap' },
+              h('span', { class: 'pack-badge', style: '--c:' + g.color, text: g.badge }),
+              h('h3', { text: g.g })
+            )
+          ),
+          h('span', {
+            class: 'pack-stat' + (doneInGroup === totalInGroup ? ' all-done' : ''),
+            text: doneInGroup + ' / ' + totalInGroup
+          })
+        ),
+        ul
+      ));
     });
-    if (state.pack.custom.length) {
-      var ul2 = h('ul');
-      state.pack.custom.forEach(function (c) { ul2.append(packRow(c.id, c.text, true)); });
-      root.append(h('div', { class: 'card group' }, h('h3', { text: '직접 추가' }), ul2));
+
+    var uncategorized = state.pack.custom.filter(function (c) { return !c.cat || c.cat === 'custom'; }).map(function (c) {
+      return { id: c.id, text: c.text, bag: 'all', tag: '직접 추가', note: c.note || '직접 추가한 준비물이에요.', removable: true };
+    });
+    if (uncategorized.length && (curPackCat === 'all' || curPackCat === 'custom')) {
+      var doneCustom = uncategorized.filter(function (it) { return !!state.pack.done[it.id]; }).length;
+      var filteredCustom = uncategorized.filter(matchPackFilter);
+      if (filteredCustom.length) {
+        shownCards++;
+        var ul2 = h('ul');
+        filteredCustom.forEach(function (it) { ul2.append(packRow(it, true)); });
+        root.append(h('div', { class: 'card pack-card', style: '--c:var(--accent)' },
+          h('div', { class: 'pack-hd' },
+            h('div', { class: 'pack-hd-left' },
+              makeArt('bazaar'),
+              h('div', { class: 'pack-title-wrap' },
+                h('span', { class: 'pack-badge', style: '--c:var(--accent)', text: 'CUSTOM MEMO' }),
+                h('h3', { text: '직접 추가한 준비물' })
+              )
+            ),
+            h('span', {
+              class: 'pack-stat' + (doneCustom === uncategorized.length ? ' all-done' : ''),
+              text: doneCustom + ' / ' + uncategorized.length
+            })
+          ),
+          ul2
+        ));
+      }
     }
+
+    if (!shownCards) {
+      root.append(h('div', { class: 'card', style: 'text-align:center;padding:24px 16px' },
+        h('p', { class: 'h', text: '해당 조건의 준비물이 모두 완료되었거나 없습니다' }),
+        h('p', { class: 'note', style: 'margin-top:4px', text: '상단 필터에서 "전체 준비물" 또는 "전체 보기"를 눌러 확인해 보세요.' })
+      ));
+    }
+
     updatePackProgress();
   }
   $('pack-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var inp = $('pack-new');
+    var noteInp = $('pack-note');
+    var catSel = $('pack-cat');
     var v = inp.value.trim();
     if (!v) return;
-    state.pack.custom.push({ id: uid(), text: v });
-    inp.value = ''; save(); renderPack();
+    var chosenCat = catSel ? catSel.value : 'custom';
+    state.pack.custom.push({
+      id: uid(),
+      text: v,
+      cat: chosenCat,
+      note: noteInp ? noteInp.value.trim() : ''
+    });
+    inp.value = '';
+    if (noteInp) noteInp.value = '';
+    if (curPackCat !== 'all' && curPackCat !== chosenCat) curPackCat = 'all';
+    save();
+    renderPack();
   });
   var resetTimer = null;
   $('pack-reset').addEventListener('click', function () {
