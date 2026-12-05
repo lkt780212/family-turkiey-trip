@@ -1,0 +1,3003 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HA's Family 튀르키예 일주</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* 전체 테마 및 디자인 토큰: 상단 보딩패스 헤더, 하단 3개 탭(일정·준비물·정보), 일자별 노선도 타임라인 + 미니 일러스트 카드 */
+:root {
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #F3F6F5;
+  --surface: #FFFFFF;
+  --fg: #12262B;
+  --muted: #54666B;
+  --rule: #D3DCDA;
+  --accent: #0A6C68;
+  --accent-soft: #E0F0EE;
+  --sign-bg: #12262B;
+  --sign-fg: #F3F6F5;
+  --sign-muted: #9FB3B6;
+  --warn-bg: #FFF3D6;
+  --warn-fg: #5E3C00;
+  --art-bg: #EAF3F2;
+  --l1: #D42E12;
+  --l2: #E8920A;
+  --l3: #9D5B25;
+  --l4: #0077B6;
+  --l5: #009688;
+  --l6: #6A4C93;
+  --l7: #005EC4;
+  --l8: #C2185B;
+  --l9: #2E7D32;
+  --f-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D191C;
+    --surface: #152427;
+    --fg: #E5EEEC;
+    --muted: #93A6A9;
+    --rule: #28393D;
+    --accent: #4CC3B8;
+    --accent-soft: #17383A;
+    --sign-bg: #091214;
+    --sign-fg: #E5EEEC;
+    --sign-muted: #7E9498;
+    --warn-bg: #3A2E10;
+    --warn-fg: #F5D58A;
+    --art-bg: #1B3034;
+    --l1: #F0574A;
+    --l2: #F5A524;
+    --l3: #C8824B;
+    --l4: #4EA8DE;
+    --l5: #2EC4B6;
+    --l6: #9D79D0;
+    --l7: #5B9DF5;
+    --l8: #F06292;
+    --l9: #66BB6A;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0D191C;
+  --surface: #152427;
+  --fg: #E5EEEC;
+  --muted: #93A6A9;
+  --rule: #28393D;
+  --accent: #4CC3B8;
+  --accent-soft: #17383A;
+  --sign-bg: #091214;
+  --sign-fg: #E5EEEC;
+  --sign-muted: #7E9498;
+  --warn-bg: #3A2E10;
+  --warn-fg: #F5D58A;
+  --art-bg: #1B3034;
+  --l1: #F0574A;
+  --l2: #F5A524;
+  --l3: #C8824B;
+  --l4: #4EA8DE;
+  --l5: #2EC4B6;
+  --l6: #9D79D0;
+  --l7: #5B9DF5;
+  --l8: #F06292;
+  --l9: #66BB6A;
+  color-scheme: dark;
+}
+
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+img { max-width: 100%; }
+[hidden]:not([hidden=until-found i]) { display: none !important; }
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.wrap {
+  width: 100%;
+  max-width: 752px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* 상단 보딩패스 스타일 헤더 */
+.sign {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(76, 195, 184, 0.24) 0%, transparent 46%),
+    radial-gradient(circle at 10% 92%, rgba(232, 146, 10, 0.16) 0%, transparent 42%),
+    linear-gradient(148deg, #09181C 0%, #102B31 54%, #0B1E24 100%);
+  color: #F4FAF9;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 20px);
+}
+.sign::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+  opacity: .55;
+}
+.sign .wrap { position: relative; z-index: 1; padding-bottom: 20px; }
+.sign-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.route-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: #9EE8E0;
+}
+.sign-right { display: flex; align-items: center; gap: 8px; }
+.dday-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: rgba(76, 195, 184, 0.18);
+  border: 1px solid rgba(114, 224, 214, 0.38);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: #DDFBF8;
+  font-variant-numeric: tabular-nums;
+}
+.sign-edit-btn {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(244, 250, 249, 0.85);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sign-edit-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.sign h1 {
+  font-size: clamp(26px, 7.5vw, 40px);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-top: 12px;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25);
+}
+.sign-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 8px;
+}
+.sign .dates {
+  font-family: var(--f-mono);
+  font-size: 14px;
+  color: #CFE3E0;
+  margin-top: 0;
+}
+.meta-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #B4CECC;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* 헤더 내 항공·숙소 보딩패스 카드 */
+.trip-pass {
+  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 13px 15px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.pass-flights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 560px) {
+  .pass-flights { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+.pass-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pass-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #84DDD5;
+}
+.pass-tag.ret { color: #F5C36D; }
+.pass-tag.stay { color: #B4D4FF; }
+.pass-val {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #F4FAF9;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.pass-stay {
+  margin-top: 11px;
+  padding-top: 11px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.18);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+.pass-tz {
+  font-size: 11px;
+  color: rgba(207, 227, 224, 0.65);
+  white-space: nowrap;
+}
+.trip-edit {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.trip-edit[hidden] { display: none !important; }
+.trip-edit label { font-size: 12px; color: #B4CECC; }
+.trip-edit .in {
+  min-height: 40px;
+  padding: 7px 10px;
+  background: rgba(6, 16, 19, 0.55);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #F4FAF9;
+  font-size: 14px;
+}
+.stripe { display: flex; height: 5px; position: relative; z-index: 1; }
+.stripe i { flex: 1; }
+
+/* 공통 레이아웃 및 컴포넌트 */
+main { padding-block: 20px 110px; }
+.panel { display: flex; flex-direction: column; gap: 18px; }
+.panel[hidden] { display: none !important; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 16px;
+}
+.h { font-size: 17px; font-weight: 700; }
+.kicker {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+.note { font-size: 13px; color: var(--muted); }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 13px; color: var(--muted); }
+.in {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  font-size: 16px;
+}
+textarea.in { resize: vertical; min-height: 84px; }
+.btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--rule);
+  font-weight: 500;
+}
+.btn.sm {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  border-radius: 99px;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+/* 일정 탭: 날짜 선택 (9일 그리드) */
+.days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.daybtn {
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-bottom: 4px solid var(--c);
+  border-radius: 10px 10px 4px 4px;
+  padding: 8px 2px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  min-height: 64px;
+  transition: transform .12s ease;
+}
+.daybtn:active { transform: scale(0.97); }
+.daybtn .dn { font-family: var(--f-mono); font-size: 10px; letter-spacing: .06em; }
+.daybtn .dd { font-size: 16px; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; }
+.daybtn .dw { font-size: 12px; }
+.daybtn[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+  border-bottom-color: var(--c);
+}
+.daybtn[aria-pressed="true"] .dd { color: var(--bg); }
+.dayhead-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dayhead h2 { font-size: 21px; font-weight: 900; margin-top: 2px; word-break: keep-all; }
+
+/* 노선도 타임라인 + 미니 일러스트 카드 */
+.route { margin-top: 6px; }
+.stop { position: relative; padding: 0 0 18px 36px; }
+.stop::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--c);
+}
+.stop:first-child::before { top: 20px; }
+.stop:last-child::before { bottom: auto; height: 20px; }
+.stop:last-child { padding-bottom: 4px; }
+.dot {
+  position: absolute;
+  left: 1px;
+  top: 12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 4px solid var(--c);
+  background: var(--surface);
+  padding: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.dot::before { content: ""; position: absolute; inset: -10px; }
+.dot[aria-pressed="true"] { background: var(--c); }
+.dot[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.stop-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 13px;
+  transition: opacity .2s ease;
+}
+.stop.done .stop-card { opacity: .65; }
+.stop-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.stop-art {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex: none;
+  border: 1px solid var(--rule);
+  background: var(--art-bg);
+}
+.stop-art svg { width: 100%; height: 100%; display: block; }
+.stop-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stime-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.stime {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c, var(--accent));
+}
+.sbadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+.sname {
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.sname-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1.5px dashed var(--rule);
+}
+.sname-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.snote {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.smaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.smap-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 28px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.smap-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.rm {
+  align-self: flex-start;
+  min-height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+/* 구간 이동 안내 카드 */
+.move {
+  margin-top: 10px;
+  border-top: 1px dashed var(--rule);
+  padding-top: 9px;
+}
+.move summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.move summary::-webkit-details-marker { display: none; }
+.mtag {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.mline {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--lc, var(--accent));
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.mtime {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.move-body {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.msteps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.msteps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.mnum {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--c, var(--accent));
+  color: #fff;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.malt {
+  font-size: 12.5px;
+  color: var(--warn-fg);
+  background: var(--warn-bg);
+  padding: 7px 10px;
+  border-radius: 8px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.mmap {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+.mmap:hover { text-decoration: underline; }
+
+.addrow {
+  display: flex;
+  gap: 8px;
+}
+.addrow .in { flex: 1; min-width: 0; }
+.tip {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* 준비물 탭 스타일 */
+.prog {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--bg);
+  overflow: hidden;
+  margin-top: 10px;
+  border: 1px solid var(--rule);
+}
+.bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 99px;
+}
+.group h3 {
+  font-size: 15.5px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.item:last-child { border-bottom: 0; padding-bottom: 2px; }
+.item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  flex: none;
+  cursor: pointer;
+}
+.item label {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+  word-break: keep-all;
+}
+.item input[type="checkbox"]:checked + label {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* 정보 탭: 세그먼트 메뉴(4개 탭) + 일정별 관광지 가이드 + 식단표/환율/날씨 */
+.seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 5px;
+}
+.seg button {
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  word-break: keep-all;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+/* 핵심 명소 가이드 스타일 */
+.spot-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.fpill {
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 99px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fpill[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.spot-day-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.spot-day-hd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.spot-day-badge {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--c, var(--accent));
+  color: #fff;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+.spot-day-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+.spot-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.spot-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.spot-names h4 {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.spot-en {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.spot-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.spot-meta dt {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.spot-meta dd {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 1px;
+  word-break: keep-all;
+}
+.spot-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.spot-tip {
+  font-size: 13px;
+  color: var(--warn-fg);
+  background: var(--warn-bg);
+  padding: 8px 10px;
+  border-radius: 9px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+/* 식단표 & 로컬 간식·쇼핑 리스트 스타일 */
+.meal-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--c, var(--accent));
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.meal-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.meal-day {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c, var(--accent));
+}
+.meal-city {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.meal-rows {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+.meal-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.meal-tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.meal-tag.sp {
+  background: var(--warn-bg);
+  border-color: transparent;
+  color: var(--warn-fg);
+}
+.shop-cat {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+.shop-group {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+.shop-group-hd {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed var(--rule);
+  flex-wrap: wrap;
+}
+.shop-group-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--c, var(--accent));
+  color: #fff;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.shop-group-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--fg);
+  word-break: keep-all;
+}
+
+/* 환율 계산기 & 선택관광 합산 스타일 */
+.fx-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fx-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+}
+.fx-unit {
+  display: flex;
+  flex-direction: column;
+  min-width: 96px;
+}
+.fx-code {
+  font-family: var(--f-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.fx-name {
+  font-size: 12px;
+  color: var(--muted);
+}
+.fx-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  text-align: right;
+  font-family: var(--f-mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--fg);
+  outline: none;
+}
+.fx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fx-chip {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 99px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+.fx-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  padding: 3px 6px;
+}
+.stepper button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--surface);
+  font-weight: 800;
+  cursor: pointer;
+}
+.opt-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.opt-item:last-child { border-bottom: 0; }
+.opt-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.opt-left input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  margin-top: 2px;
+  cursor: pointer;
+}
+.opt-sum {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  flex-wrap: wrap;
+}
+.opt-total {
+  font-family: var(--f-mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* 도시별 현재 날씨 카드 스타일 */
+.wx-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 580px) {
+  .wx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.wx-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wx-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.wx-temp {
+  font-family: var(--f-mono);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--accent);
+}
+.wx-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.wx-fc {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--rule);
+  text-align: center;
+}
+.wx-fc-item {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 6px 4px;
+  font-size: 11.5px;
+}
+.wx-tip {
+  font-size: 12px;
+  color: var(--warn-fg);
+  background: var(--warn-bg);
+  padding: 6px 9px;
+  border-radius: 8px;
+  line-height: 1.4;
+}
+
+/* 하단 고정 탭 네비게이션 */
+.tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+}
+.tabs .wrap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding-block: 7px;
+}
+.tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab-btn svg { width: 20px; height: 20px; }
+.tab-btn .ti {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+  opacity: .75;
+}
+.tab-btn[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+
+<!-- 상단 보딩패스 스타일 헤더 -->
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-top">
+      <span class="route-badge">ICN ✈ IST · 7박 9일 가족 일주</span>
+      <div class="sign-right">
+        <span class="dday-badge" id="dday">D-DAY</span>
+        <button type="button" class="sign-edit-btn" id="trip-edit-btn" aria-expanded="false">정보 수정</button>
+      </div>
+    </div>
+
+    <h1>HA's Family 튀르키예 일주</h1>
+
+    <div class="sign-meta">
+      <p class="dates">2026.12.12(토) – 12.20(일)</p>
+      <div class="meta-chips">
+        <span class="meta-chip">7박 9일</span>
+        <span class="meta-chip">인천 T2 출·귀국</span>
+        <span class="meta-chip">국내선 2회</span>
+      </div>
+    </div>
+
+    <div class="trip-pass">
+      <div class="pass-flights">
+        <div class="pass-item">
+          <span class="pass-tag">✈ 가는 편 (인천 T2)</span>
+          <span class="pass-val" id="v-out">12/12(토) 13:55 인천(ICN) → 20:05 이스탄불(IST) · 아시아나 OZ0551</span>
+        </div>
+        <div class="pass-item">
+          <span class="pass-tag ret">✈ 오는 편 (인천 T2)</span>
+          <span class="pass-val" id="v-back">12/19(토) 21:55 이스탄불(IST) → 12/20(일) 13:55 인천(ICN) · 대한항공 KE0956</span>
+        </div>
+      </div>
+
+      <div class="pass-stay">
+        <div class="pass-item">
+          <span class="pass-tag stay">🏨 숙박 · 이동 요약</span>
+          <span class="pass-val" id="v-hotel">전 일정 호텔 7박 (카파도키아 동굴 호텔 포함) · 국내선 2회 + 전용버스</span>
+        </div>
+        <span class="pass-tz">시차 -6시간 (한국보다 6시간 느림)</span>
+      </div>
+
+      <div class="trip-edit" id="trip-edit" hidden>
+        <div class="field">
+          <label for="f-out">가는 편 항공 정보</label>
+          <input class="in" id="f-out" type="text">
+        </div>
+        <div class="field">
+          <label for="f-back">오는 편 항공 정보</label>
+          <input class="in" id="f-back" type="text">
+        </div>
+        <div class="field">
+          <label for="hotel">숙박 · 차량 요약 메모</label>
+          <input class="in" id="hotel" type="text">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="stripe" aria-hidden="true">
+    <i style="background:var(--l1)"></i>
+    <i style="background:var(--l2)"></i>
+    <i style="background:var(--l3)"></i>
+    <i style="background:var(--l4)"></i>
+    <i style="background:var(--l5)"></i>
+    <i style="background:var(--l6)"></i>
+    <i style="background:var(--l7)"></i>
+    <i style="background:var(--l8)"></i>
+    <i style="background:var(--l9)"></i>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 탭 1: 일차별 상세 일정 -->
+  <section id="panel-plan" class="panel" aria-label="일차별 일정">
+    <div id="days" class="days" role="group" aria-label="여행 일차 선택"></div>
+    <div id="day-detail"></div>
+  </section>
+
+  <!-- 탭 2: 준비물 체크리스트 -->
+  <section id="panel-pack" class="panel" aria-label="여행 준비물" hidden>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <h2 class="h">가족 여행 준비물 체크리스트</h2>
+          <p class="kicker" id="pack-count" style="margin-top:2px">0 / 0 완료</p>
+        </div>
+        <button type="button" class="btn ghost sm" id="pack-reset" data-armed="0">체크 모두 해제</button>
+      </div>
+      <div class="prog" aria-hidden="true"><div class="bar" id="pack-bar"></div></div>
+    </div>
+
+    <div id="pack-groups" class="panel"></div>
+
+    <form class="addrow" id="pack-form">
+      <input class="in" id="pack-new" type="text" placeholder="추가 준비물 입력 (예: 상비약, 접이식 포트)" aria-label="추가 준비물 입력">
+      <button class="btn" type="submit">추가</button>
+    </form>
+  </section>
+
+  <!-- 탭 3: 여행 정보 (4개 하위 메뉴) -->
+  <section id="panel-info" class="panel" aria-label="여행 정보" hidden>
+    <div class="seg" role="group" aria-label="여행 정보 하위 메뉴">
+      <button type="button" id="sub-spots" aria-pressed="true">일정별 핵심 명소 가이드</button>
+      <button type="button" id="sub-food" aria-pressed="false">식단표 · 쇼핑 리스트</button>
+      <button type="button" id="sub-fx" aria-pressed="false">환율 계산기</button>
+      <button type="button" id="sub-weather" aria-pressed="false">현재 날씨</button>
+    </div>
+
+    <!-- 서브뷰 1: 일정별 핵심 명소 가이드 -->
+    <div id="info-spots" class="panel">
+      <div id="spot-filters" class="spot-filters" role="group" aria-label="일차별 명소 필터"></div>
+      <div id="spot-list" class="panel"></div>
+    </div>
+
+    <!-- 서브뷰 2: 전 일정 식단표 & 로컬 간식·쇼핑 리스트 -->
+    <div id="info-food" class="panel" hidden>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+          <h3 class="h">로컬 간식 · 쇼핑 체크리스트</h3>
+          <span id="shop-count" class="kicker"></span>
+        </div>
+        <p class="note" style="margin-top:4px">일자별·방문 장소별로 사면 좋은 대표 로컬 간식과 특산품을 정리했어요. 체크 상태는 자동 저장됩니다.</p>
+        <div id="shop-list" style="margin-top:12px;display:flex;flex-direction:column;gap:12px"></div>
+        <form class="addrow" id="shop-form" style="margin-top:12px">
+          <input class="in" id="shop-new" type="text" placeholder="살 물건 추가 (예: 카이막, 애플티, 올리브 비누)" aria-label="살 물건 추가">
+          <button class="btn" type="submit">추가</button>
+        </form>
+      </div>
+
+      <div class="card" style="padding-bottom:12px">
+        <h3 class="h">1일차 ~ 9일차 전 일정 식단표</h3>
+        <p class="note" style="margin-top:4px">6대 현지 특식 메뉴와 일자별 조·중·석식 구성을 한눈에 확인하세요.</p>
+      </div>
+      <div id="meal-list" class="panel"></div>
+    </div>
+
+    <!-- 서브뷰 3: 환율 계산기 -->
+    <div id="info-fx" class="panel" hidden>
+      <div class="card fx-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <h3 class="h">유로(EUR) · 리라(TRY) · 원화(KRW) 환산기</h3>
+            <p class="note" id="fx-status" style="margin-top:2px">어느 칸에든 금액을 입력하면 즉시 자동 계산됩니다.</p>
+          </div>
+          <button type="button" class="btn ghost sm" id="fx-refresh">실시간 환율 갱신</button>
+        </div>
+
+        <div class="fx-row">
+          <div class="fx-unit">
+            <span class="fx-code">EUR €</span>
+            <span class="fx-name">유로 (선택관광)</span>
+          </div>
+          <input class="fx-input" id="fx-eur" type="number" inputmode="decimal" step="any" value="100" aria-label="유로 금액">
+        </div>
+        <div class="fx-chips" aria-label="유로 빠른 입력">
+          <button type="button" class="fx-chip" data-eur="10">10€</button>
+          <button type="button" class="fx-chip" data-eur="50">50€</button>
+          <button type="button" class="fx-chip" data-eur="70">70€ (야간)</button>
+          <button type="button" class="fx-chip" data-eur="80">80€ (지프)</button>
+          <button type="button" class="fx-chip" data-eur="310">310€ (열기구)</button>
+        </div>
+
+        <div class="fx-row">
+          <div class="fx-unit">
+            <span class="fx-code">TRY ₺</span>
+            <span class="fx-name">튀르키예 리라</span>
+          </div>
+          <input class="fx-input" id="fx-try" type="number" inputmode="decimal" step="any" aria-label="튀르키예 리라 금액">
+        </div>
+        <div class="fx-chips" aria-label="리라 빠른 입력">
+          <button type="button" class="fx-chip" data-try="20">20₺ (화장실)</button>
+          <button type="button" class="fx-chip" data-try="100">100₺</button>
+          <button type="button" class="fx-chip" data-try="500">500₺</button>
+          <button type="button" class="fx-chip" data-try="1000">1,000₺</button>
+        </div>
+
+        <div class="fx-row">
+          <div class="fx-unit">
+            <span class="fx-code">KRW ₩</span>
+            <span class="fx-name">대한민국 원</span>
+          </div>
+          <input class="fx-input" id="fx-krw" type="number" inputmode="numeric" step="any" aria-label="원화 금액">
+        </div>
+
+        <div class="grid2" style="padding-top:4px;border-top:1px dashed var(--rule)">
+          <div class="field">
+            <label for="rate-eur">적용 환율: 1 EUR (€) = 원(KRW)</label>
+            <input class="in" id="rate-eur" type="number" inputmode="decimal" step="any">
+          </div>
+          <div class="field">
+            <label for="rate-try">적용 환율: 1 TRY (₺) = 원(KRW)</label>
+            <input class="in" id="rate-try" type="number" inputmode="decimal" step="any">
+          </div>
+        </div>
+      </div>
+
+      <div class="card fx-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <h3 class="h">HA's Family 선택관광 유로(EUR) 합산기</h3>
+            <p class="note" style="margin-top:2px">참여할 선택관광과 인원수를 선택하면 준비할 유로 현금이 계산됩니다.</p>
+          </div>
+          <div class="stepper" aria-label="가족 인원수 조절">
+            <button type="button" id="opt-minus" aria-label="인원 줄이기">−</button>
+            <strong id="opt-people" style="font-family:var(--f-mono);font-size:14px">4명</strong>
+            <button type="button" id="opt-plus" aria-label="인원 늘리기">+</button>
+          </div>
+        </div>
+
+        <ul id="opt-list"></ul>
+
+        <div class="opt-sum">
+          <div>
+            <p class="kicker">선택관광 예상 유로 합계</p>
+            <p class="note" id="opt-krw-sub">원화 환산 약 0원</p>
+          </div>
+          <div class="opt-total" id="opt-eur-total">0 EUR</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 서브뷰 4: 도시별 현재 날씨 -->
+    <div id="info-weather" class="panel" hidden>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <h3 class="h">방문 도시별 실시간 현재 날씨</h3>
+            <p class="note" id="wx-status" style="margin-top:2px">이스탄불·카파도키아·안탈리아·파묵칼레 등 7개 도시 기온을 불러옵니다.</p>
+          </div>
+          <button type="button" class="btn ghost sm" id="wx-refresh">날씨 새로고침</button>
+        </div>
+      </div>
+      <div id="wx-grid" class="wx-grid"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 하단 고정 네비게이션 -->
+<nav class="tabs" aria-label="주요 메뉴">
+  <div class="wrap">
+    <button type="button" class="tab-btn" id="tab-plan" data-tab="plan" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+      <span>일정</span>
+      <span class="ti">PLAN</span>
+    </button>
+    <button type="button" class="tab-btn" id="tab-pack" data-tab="pack" aria-current="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>준비물</span>
+      <span class="ti">PACK</span>
+    </button>
+    <button type="button" class="tab-btn" id="tab-info" data-tab="info" aria-current="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <span>정보</span>
+      <span class="ti">INFO</span>
+    </button>
+  </div>
+</nav>
+
+<script>
+(function () {
+  var KEY = 'tr-trip-2026-v1';
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var LINE_META = {
+    OZ: { label: '아시아나 OZ0551', c: 'var(--l1)' },
+    KE: { label: '대한항공 KE0956', c: 'var(--l7)' },
+    VF: { label: '국내선 VF3170', c: 'var(--l2)' },
+    VF2: { label: '국내선 VF3069', c: 'var(--l6)' },
+    BUS: { label: '전용 차량 이동', c: 'var(--l3)' },
+    BOAT: { label: '유람선 · 전세선', c: 'var(--l4)' }
+  };
+
+  /* 튀르키예 주요 명소·이동 맞춤형 인라인 SVG 미니 일러스트 */
+  var ILLUST = {
+    flight: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#DCEFFD"/><circle cx="48" cy="15" r="7" fill="#FFD166"/><path d="M8 46c4-4 10-4 14 0 3-2 7-2 10 0 4-3 10-3 14 0h10v18H8V46z" fill="#B8DDFB"/><path d="M16 36l32-13-11 21-6-5-7 5 1-8-9 0z" fill="#1B5E99"/><path d="M25 36l23-13-17 16-6-3z" fill="#4BA3E3"/></svg>',
+    airport: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#E6F1FA"/><path d="M10 46c6-12 38-12 44 0v8H10v-8z" fill="#2A6F97"/><rect x="28" y="18" width="8" height="24" fill="#61A5C2"/><path d="M22 18h20l-2-7H24l-2 7z" fill="#0F4C5C"/><rect x="25" y="13" width="14" height="3" rx="1.5" fill="#9EE8E0"/><rect x="16" y="45" width="32" height="4" rx="2" fill="#A9D6E5"/></svg>',
+    hotel: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#E9EEF6"/><rect x="14" y="14" width="30" height="40" rx="3" fill="#2B4C7E"/><rect x="19" y="20" width="5" height="5" rx="1" fill="#FFE082"/><rect x="27" y="20" width="5" height="5" rx="1" fill="#FFE082"/><rect x="35" y="20" width="5" height="5" rx="1" fill="#FFE082"/><rect x="19" y="29" width="5" height="5" rx="1" fill="#90CAF9"/><rect x="27" y="29" width="5" height="5" rx="1" fill="#FFE082"/><rect x="35" y="29" width="5" height="5" rx="1" fill="#90CAF9"/><rect x="25" y="42" width="8" height="12" rx="1.5" fill="#FFD166"/><path d="M50 54V38" stroke="#6D4C41" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="34" r="7" fill="#2E9E6B"/></svg>',
+    food: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#FFF0E3"/><path d="M23 24h18l3 14c1 6-3 12-12 12s-13-6-12-12l3-14z" fill="#C86D51"/><rect x="21" y="21" width="22" height="4" rx="2" fill="#9E472A"/><path d="M21 36h22" stroke="#FFE082" stroke-width="2" stroke-dasharray="3 2"/><path d="M27 16c0-2 1.5-3 1.5-5M32 15c0-2 1.5-3 1.5-5M37 16c0-2 1.5-3 1.5-5" stroke="#E76F51" stroke-width="2" stroke-linecap="round"/></svg>',
+    jeep: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#FDEBD6"/><path d="M8 50l10-16 9 16H8zM38 50l9-14 9 14H38z" fill="#D4A373"/><path d="M16 35h30l4 9H14l2-9z" fill="#6A4C93"/><path d="M22 35v-8h16v8" stroke="#4A3267" stroke-width="2.5"/><circle cx="21" cy="46" r="5" fill="#1E293B"/><circle cx="43" cy="46" r="5" fill="#1E293B"/><circle cx="21" cy="46" r="2" fill="#CBD5E1"/><circle cx="43" cy="46" r="2" fill="#CBD5E1"/></svg>',
+    cave: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#FCEAD8"/><path d="M12 54l6-24 8 24H12z" fill="#D4A373"/><path d="M24 54l8-32 10 32H24z" fill="#BC8A5F"/><path d="M40 54l6-20 6 20H40z" fill="#D4A373"/><path d="M15 30l3-6 3 6h-6zM29 22l3-7 4 7h-7zM43 34l3-5 3 5h-6z" fill="#8D5524"/><rect x="29" y="34" width="6" height="8" rx="3" fill="#FFE082"/><rect x="30" y="46" width="5" height="8" rx="2" fill="#5C3A21"/></svg>',
+    balloon: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#FDE8D7"/><path d="M22 25c0-7 5-12 10-12s10 5 10 12c0 5-4 9-6 12h-8c-2-3-6-7-6-12z" fill="#E76F51"/><path d="M27 25c0-7 2-12 5-12s5 5 5 12c0 5-2 9-3 12h-4c-1-3-3-7-3-12z" fill="#F4A261"/><rect x="29" y="39" width="6" height="5" rx="1" fill="#6D4C41"/><path d="M44 17c0-4 3-7 6-7s6 3 6 7c0 3-2 5-4 7h-4c-2-2-4-4-4-7z" fill="#2A9D8F"/><path d="M8 54l10-14 10 14H8zM34 54l12-16 12 16H34z" fill="#C68B59"/></svg>',
+    underground: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#EFE4D8"/><rect x="8" y="10" width="48" height="44" rx="8" fill="#6F4E37"/><path d="M18 54V32a14 14 0 0 1 28 0v22H18z" fill="#A67B5B"/><path d="M24 54V36a8 8 0 0 1 16 0v18H24z" fill="#3E2723"/><circle cx="20" cy="24" r="3" fill="#FFD166"/><circle cx="44" cy="24" r="3" fill="#FFD166"/></svg>',
+    mevlana: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#E2F3F0"/><path d="M24 34l8-18 8 18H24z" fill="#17A589"/><rect x="26" y="14" width="12" height="3" rx="1.5" fill="#E9B44C"/><rect x="16" y="34" width="32" height="20" rx="2" fill="#FFFFFF"/><rect x="12" y="20" width="4" height="34" rx="2" fill="#D4A373"/><path d="M28 54V42a4 4 0 0 1 8 0v12h-8z" fill="#0A6C68"/></svg>',
+    arch: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#FDF1DF"/><rect x="10" y="18" width="44" height="7" rx="2" fill="#D4A373"/><rect x="12" y="25" width="40" height="29" fill="#E9C46A"/><path d="M16 54V36a4 4 0 0 1 8 0v18h-8zM28 54V36a4 4 0 0 1 8 0v18h-8zM40 54V36a4 4 0 0 1 8 0v18h-8z" fill="#0077B6"/></svg>',
+    cruise: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#D8F3FA"/><circle cx="48" cy="14" r="6" fill="#FFB703"/><path d="M14 38h36l-5 10H19l-5-10z" fill="#FFFFFF" stroke="#0077B6" stroke-width="2"/><rect x="22" y="31" width="20" height="7" rx="2" fill="#E76F51"/><rect x="28" y="25" width="8" height="6" rx="1" fill="#2A9D8F"/><path d="M0 48c8-3 16 3 24 0s16 3 24 0 12 2 16 0v16H0V48z" fill="#0096C7"/></svg>',
+    pamukkale: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#E3F6F5"/><path d="M10 26c14-3 30-3 44 0v8c-14 3-30 3-44 0v-8z" fill="#FFFFFF"/><ellipse cx="32" cy="27" rx="16" ry="3.5" fill="#48CAE4"/><path d="M6 36c16-3 36-3 52 0v9c-16 3-36 3-52 0v-9z" fill="#F8F9FA"/><ellipse cx="32" cy="38" rx="20" ry="4" fill="#00B4D8"/><path d="M4 47c18-3 38-3 56 0v11H4V47z" fill="#FFFFFF"/><ellipse cx="32" cy="49" rx="22" ry="4" fill="#90E0EF"/></svg>',
+    ruins: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#F5EFE6"/><path d="M12 22l20-10 20 10H12z" fill="#C68B59"/><rect x="14" y="22" width="36" height="4" fill="#A67B5B"/><rect x="17" y="26" width="5" height="24" fill="#E6CCB2"/><rect x="29.5" y="26" width="5" height="24" fill="#E6CCB2"/><rect x="42" y="26" width="5" height="24" fill="#E6CCB2"/><rect x="12" y="50" width="40" height="5" rx="1.5" fill="#B08968"/></svg>',
+    palace: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#EAF2F8"/><path d="M22 26c0-6 4-10 10-10s10 4 10 10H22z" fill="#D4A373"/><rect x="10" y="26" width="44" height="26" rx="2" fill="#FFFFFF" stroke="#B08968" stroke-width="1.5"/><path d="M27 52V38a5 5 0 0 1 10 0v14H27z" fill="#E9B44C"/><rect x="15" y="33" width="6" height="8" rx="3" fill="#90CAF9"/><rect x="43" y="33" width="6" height="8" rx="3" fill="#90CAF9"/><rect x="0" y="52" width="64" height="12" fill="#0077B6"/></svg>',
+    mosque: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#E8F3EE"/><path d="M18 33c0-11 6-17 14-20 8 3 14 9 14 20H18z" fill="#3B82F6"/><rect x="14" y="33" width="36" height="21" rx="2" fill="#FFFFFF"/><path d="M27 54V43a5 5 0 0 1 10 0v11H27z" fill="#1D4ED8"/><rect x="10" y="20" width="4" height="34" rx="2" fill="#CBD5E1"/><rect x="50" y="20" width="4" height="34" rx="2" fill="#CBD5E1"/><circle cx="32" cy="11" r="2" fill="#E9B44C"/></svg>',
+    bazaar: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#FDF0F5"/><path d="M10 30a22 22 0 0 1 44 0v24H10V30z" fill="#9D174D"/><path d="M16 54V32a16 16 0 0 1 32 0v22H16z" fill="#FFF1F2"/><circle cx="24" cy="27" r="4" fill="#F59E0B"/><circle cx="32" cy="24" r="4.5" fill="#EC4899"/><circle cx="40" cy="27" r="4" fill="#10B981"/><path d="M24 16v7M32 14v6M40 16v7" stroke="#78350F" stroke-width="1.5"/></svg>',
+    coffee: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#F8EFEA"/><ellipse cx="32" cy="48" rx="18" ry="4" fill="#D4A373"/><path d="M21 31h22l-3 15H24l-3-15z" fill="#FFFFFF" stroke="#8D5524" stroke-width="2"/><path d="M43 34h4a3 3 0 0 1 0 6h-4" stroke="#8D5524" stroke-width="2"/><path d="M26 23c0-3 2-4 2-7M32 21c0-3 2-4 2-7M38 23c0-3 2-4 2-7" stroke="#A67B5B" stroke-width="2" stroke-linecap="round"/></svg>',
+    wine: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#F9EBF0"/><rect x="20" y="14" width="8" height="10" rx="2" fill="#4A1D2F"/><path d="M18 24h12v28H18V24z" fill="#722F37"/><rect x="20" y="32" width="8" height="10" fill="#FDE8E9"/><path d="M36 28h12c0 7-3 11-6 11s-6-4-6-11z" fill="#9B2226"/><path d="M42 39v11M37 50h10" stroke="#54666B" stroke-width="2.5" stroke-linecap="round"/></svg>',
+    spa: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#E0F4F5"/><rect x="10" y="34" width="44" height="18" rx="6" fill="#0096C7"/><path d="M14 41c5-2 9 2 14 0s9 2 14 0 6 1 8 0" stroke="#CAF0F8" stroke-width="2" stroke-linecap="round"/><path d="M23 27c0-4 2.5-5 2.5-9M32 25c0-4 2.5-5 2.5-9M41 27c0-4 2.5-5 2.5-9" stroke="#48CAE4" stroke-width="2.5" stroke-linecap="round"/></svg>',
+    night: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#132238"/><path d="M46 14a7 7 0 1 0 6 10.5A6 6 0 1 1 46 14z" fill="#FFD166"/><circle cx="18" cy="18" r="1.5" fill="#F8FAFC"/><circle cx="28" cy="14" r="1.2" fill="#F8FAFC"/><rect x="26" y="26" width="12" height="28" fill="#475569"/><path d="M24 26l8-11 8 11H24z" fill="#E76F51"/><rect x="29" y="32" width="6" height="5" rx="1" fill="#FFE082"/><rect x="29" y="41" width="6" height="5" rx="1" fill="#FFE082"/></svg>',
+    home: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#EDF4F2"/><path d="M10 32L32 14l22 18" stroke="#0A6C68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 30v22h32V30" fill="#FFFFFF" stroke="#0A6C68" stroke-width="2.5"/><rect x="27" y="38" width="10" height="14" rx="2" fill="#F4A261"/><rect x="21" y="33" width="6" height="6" rx="1" fill="#FFE082"/><rect x="37" y="33" width="6" height="6" rx="1" fill="#FFE082"/></svg>'
+  };
+
+  /* 9일 치 튀르키예 일주 상세 일정 데이터 */
+  var DAYS = [
+    {
+      title: '인천 출발 · 이스탄불 도착',
+      stops: [
+        {
+          t: '13:55 인천 출발', tag: '직항 출국편', art: 'flight',
+          n: '인천국제공항 제2여객터미널(T2) 출발 — 아시아나항공 OZ0551',
+          d: '출발 3시간 전까지 인천 T2(아시아나 G~J 카운터)에서 수하물 위탁 및 출국 수속을 마치고 튀르키예 이스탄불행 직항편에 탑승해요.',
+          maps: [{ label: '인천공항 제2여객터미널', q: 'Incheon International Airport Terminal 2' }],
+          transit: {
+            mode: '직항 항공편', lines: ['OZ'], time: '비행 약 12시간 10분',
+            steps: [
+              '12/12(토) 13:55 인천(ICN) T2 출발 → 20:05 이스탄불(IST) 도착 (현지 시각, 시차 -6시간)'
+            ],
+            map: 'Incheon International Airport Terminal 2'
+          }
+        },
+        {
+          t: '20:05 현지 도착', tag: '입국 · 호텔 휴식', art: 'airport',
+          n: '이스탄불 국제공항(IST) 도착 후 입국 수속 및 호텔 체크인',
+          d: '입국 심사 및 수하물 수취 후 전용 차량으로 이스탄불 호텔로 이동해 다음 날 이른 국내선 이동을 위해 휴식해요. (석식: 기내식)',
+          maps: [{ label: '이스탄불 국제공항(IST)', q: 'Istanbul Airport' }]
+        }
+      ],
+      tip: { l: '1일차 팁', x: '출국편(아시아나 OZ0551)과 귀국편(대한항공 KE0956) 모두 인천공항 제2여객터미널(T2)을 이용합니다. 다음 날 새벽 국내선 이동을 위해 기내용 짐과 15kg 위탁수하물 무게를 미리 정리해 두면 편해요.' }
+    },
+
+    {
+      title: '이스탄불 · 카이세리 · 카파도키아',
+      stops: [
+        {
+          t: '아침 · 조식', tag: '호텔식 또는 도시락', art: 'hotel',
+          n: '조식 (호텔식, 국내선 항공편 탑승 시간에 따라 도시락 진행 가능)',
+          d: '이른 아침 이스탄불 공항으로 이동해 카파도키아 관문 도시 카이세리행 국내선에 탑승해요.',
+          maps: [{ label: '이스탄불 공항', q: 'Istanbul Airport' }]
+        },
+        {
+          t: '06:55 – 08:20 (예정)', tag: '국내선 + 전용버스', art: 'flight',
+          n: '이스탄불 → 카이세리 항공 이동 [VF3170] 후 카파도키아 이동',
+          d: '국내선 항공(약 1시간 25분 소요)으로 카이세리에 도착한 뒤 전용 버스로 카파도키아까지 약 1시간 이동해요.',
+          maps: [
+            { label: '카이세리 공항', q: 'Kayseri Erkilet Airport' },
+            { label: '카파도키아 괴레메', q: 'Goreme Cappadocia' }
+          ],
+          transit: {
+            mode: '국내선 항공 + 전용버스', lines: ['VF', 'BUS'], time: '비행 1시간 25분 + 버스 1시간',
+            steps: [
+              '[VF3170] 06:55 이스탄불 출발 → 08:20 카이세리 도착 (예정, 현지 사정 따라 변동 가능)',
+              '기상 악화로 현지 공항 폐쇄 시 버스로 이동하며, 좌석 상황에 따라 타 항공편 변경 가능',
+              '카이세리 도착 후 전용 버스로 카파도키아 이동 (약 1시간 소요)'
+            ],
+            alt: '국내선 위탁수하물은 15KG까지 무료이며 초과 시 추가 요금이 부과돼요!',
+            map: 'Kayseri Airport to Goreme Cappadocia'
+          }
+        },
+        {
+          t: '점심 · 중식 특식', tag: '현지식 특식', art: 'food',
+          n: '중식 특식 — 현지식 항아리 케밥',
+          d: '카파도키아 대표 향토 요리인 항아리 케밥(테스티 케밥)으로 든든하게 점심 식사를 즐겨요.',
+          maps: [{ label: '카파도키아 괴레메 타운', q: 'Goreme Town Cappadocia' }]
+        },
+        {
+          t: '오후 · 핵심 관광', tag: '세계자연·문화유산', art: 'cave',
+          n: '괴레메 야외 박물관(내부) · 파샤바 계곡(내부) · 우츠히사르(외관) · 로즈밸리(외관)',
+          d: '바위 속에 잠든 1,000년의 시간 괴레메 야외 박물관(내부입장)과 기묘한 버섯바위 파샤바 계곡(내부입장), 가장 높은 바위산 우츠히사르(외관관광), 붉은 장밋빛 계곡 로즈밸리(외관관광)를 둘러봐요. (현지 사정 따라 순서 변경 가능)',
+          maps: [
+            { label: '괴레메 야외 박물관', q: 'Goreme Open Air Museum' },
+            { label: '파샤바 계곡', q: 'Pasabag Monks Valley Cappadocia' },
+            { label: '우츠히사르', q: 'Uchisar Castle Cappadocia' },
+            { label: '로즈밸리', q: 'Rose Valley Cappadocia' }
+          ]
+        },
+        {
+          t: '오후 · 와이너리·선택', tag: '시음 포함 · 선택관광', art: 'wine',
+          n: '투라산 와이너리(TURASAN) 투어 및 시음 + [선택] 지프사파리 투어',
+          d: '카파도키아 대표 와이너리 투어 및 시음이 기본 포함돼요. 선택관광으로 지프차를 타고 숨겨진 기암괴석 협곡을 달리는 [하나팩2.0] 지프사파리 투어(성인/아동 80 EUR, 약 2시간, 미선택 시 자유시간)를 즐길 수 있어요.',
+          maps: [
+            { label: '투라산 와이너리', q: 'Turasan Winery Urgup' },
+            { label: '위르귀프 협곡', q: 'Urgup Cappadocia' }
+          ]
+        },
+        {
+          t: '저녁 · 이색 숙박', tag: '석식 호텔식 · 동굴 호텔', art: 'hotel',
+          n: '석식(호텔식) 및 카파도키아 동굴 호텔 숙박',
+          d: '카파도키아의 필수 이색 체험인 동굴 호텔에서 석식 후 숙박해요. (지역적 특성상 다른 지역에 비해 호텔 시설이 다소 열악할 수 있어요.)',
+          maps: [{ label: '카파도키아 동굴 호텔 지역', q: 'Goreme Cave Hotels Cappadocia' }]
+        }
+      ],
+      tip: { l: '2일차 핵심 체크', x: '① 국내선 위탁수하물 15kg 무료 한도를 꼭 지키세요. ② 동굴 호텔은 구조상 객실별 크기가 다르고 건조할 수 있으니 보습제를 챙기세요.' }
+    },
+
+    {
+      title: '카파도키아 · 코냐 · 아피온',
+      stops: [
+        {
+          t: '새벽 · 선택관광', tag: '선택 310 EUR · 일출', art: 'balloon',
+          n: '[하나팩2.0] 카파도키아 열기구 체험 + 기념 촬영 서비스 (선택관광)',
+          d: '환상적인 일출과 함께 한국인 가이드가 동행하는 열기구 투어 및 전·후 간단한 기념 촬영 서비스예요. (성인/아동 310 EUR, 약 3시간, 최소 6명 / 만 6세 이하 탑승 불가 / 날씨·예약 불가 시 파묵칼레 260 EUR 대체 및 차액 환불, 미참여 시 호텔 휴식)',
+          maps: [{ label: '카파도키아 열기구 이륙지', q: 'Cappadocia Hot Air Balloon Takeoff Goreme' }]
+        },
+        {
+          t: '아침 · 조식 특식', tag: '카흐발트+카이막', art: 'food',
+          n: '조식 특식 — 호텔식 카흐발트 + 카이막',
+          d: '건강한 튀르키예식 전통 아침 한상 카흐발트와 입안에서 녹는 황금빛 풍미 카이막으로 아침을 시작해요.',
+          maps: [{ label: '카파도키아 괴레메', q: 'Goreme Cappadocia' }]
+        },
+        {
+          t: '오전 · 지하도시', tag: '세계유산 · 중식 괴프테', art: 'underground',
+          n: '신비로운 지하도시 \'데린구유\' 관람 & 중식(현지식 괴프테)',
+          d: '땅속에 숨겨진 거대한 미로 데린구유 지하도시를 탐험한 뒤, 현지식 미트볼 요리 괴프테로 점심 식사를 해요.',
+          maps: [{ label: '데린구유 지하도시', q: 'Derinkuyu Underground City' }]
+        },
+        {
+          t: '오후 · 콘야 이동', tag: '메블라나 본산지', art: 'mevlana',
+          n: '콘야 이동 후 메블라나 박물관 관람',
+          d: '튀르키예 수피즘 메블라나 교단의 본산지인 콘야 메블라나 박물관을 관람해요.',
+          maps: [{ label: '메블라나 박물관', q: 'Mevlana Museum Konya' }],
+          transit: {
+            mode: '카파도키아 → 콘야 이동', lines: ['BUS'], time: '버스 약 3시간 30분 소요',
+            steps: [
+              '전용 버스로 카파도키아에서 콘야까지 약 3시간 30분 이동해요.'
+            ],
+            map: 'Mevlana Museum Konya'
+          }
+        },
+        {
+          t: '저녁 · 온천호텔', tag: '석식 호텔식 · 온천 숙박', art: 'spa',
+          n: '아피온 이동 후 석식(호텔식) 및 아피온 온천호텔 숙박',
+          d: '양귀비 꽃의 도시 아피온카라히사르로 이동해 이색 체험 아피온 온천호텔에서 피로를 풀어요.',
+          maps: [{ label: '아피온 온천호텔 지역', q: 'Afyonkarahisar Thermal Hotels' }],
+          transit: {
+            mode: '콘야 → 아피온 이동', lines: ['BUS'], time: '버스 약 3시간 소요',
+            steps: [
+              '전용 버스로 콘야에서 아피온까지 약 3시간 이동해요.'
+            ],
+            map: 'Afyonkarahisar Turkey'
+          }
+        }
+      ],
+      tip: { l: '3일차 핵심 체크', x: '① 새벽 열기구 탑승 시 상공은 영하권으로 매우 춥기 때문에 패딩·장갑·모자를 꼭 착용하세요. ② 아피온 온천호텔 이용을 위해 수영복과 수모를 챙기세요.' }
+    },
+
+    {
+      title: '아피온 · 안탈리아 지중해 투어',
+      stops: [
+        {
+          t: '아침 · 아피온 출발', tag: '조식 호텔식 · 시내관광', art: 'hotel',
+          n: '조식(호텔식) 및 아피온 시내 간단관광 후 안탈리아 이동',
+          d: '양귀비 꽃의 도시 아피온카라히사르 시내를 간단히 둘러본 뒤 지중해 휴양 도시 안탈리아로 이동해요.',
+          maps: [
+            { label: '아피온카라히사르', q: 'Afyonkarahisar City Center' },
+            { label: '안탈리아', q: 'Antalya Turkey' }
+          ],
+          transit: {
+            mode: '아피온 → 안탈리아 이동', lines: ['BUS'], time: '버스 약 4시간 소요',
+            steps: [
+              '전용 버스로 아피온에서 안탈리아까지 약 4시간 이동해요.'
+            ],
+            map: 'Antalya Turkey'
+          }
+        },
+        {
+          t: '점심 · 중식 특식', tag: '해안절벽식당 특식', art: 'food',
+          n: '중식 특식 — 해안절벽식당 현지식 생선코스요리',
+          d: '안탈리아 대표 지중해식 해산물 레스토랑인 해안절벽식당에서 탁 트인 바다 전망과 함께 생선코스요리를 즐겨요.',
+          maps: [{ label: '안탈리아 해안절벽', q: 'Antalya Kaleici Cliff' }]
+        },
+        {
+          t: '오후 1 · 구시가지', tag: '로마·셀주크 유산', art: 'arch',
+          n: '안탈리아 구시가지 — 하드리아누스의 문 & 이블리탑',
+          d: '로마 황제 하드리아누스를 기리기 위한 대리석 개선문(하드리아누스의 문)과 \'틈이 있다\'는 뜻의 푸른 빛이 감도는 안탈리아의 상징 이블리탑을 관람해요.',
+          maps: [
+            { label: '하드리아누스의 문', q: "Hadrian's Gate Antalya" },
+            { label: '이블리탑', q: 'Yivli Minaret Mosque Antalya' }
+          ]
+        },
+        {
+          t: '오후 2 · 스페셜포함', tag: '스페셜포함 · 유람선', art: 'cruise',
+          n: '[스페셜포함] 안탈리아 유람선 투어 & 석식(호텔식)',
+          d: '안탈리아 마리나 항구에서 유람선을 타고 아름다운 지중해 바다를 투어해요. (추가 요금 없음 / 기상 악화 또는 구명조끼 미구비 시 안전상 진행하지 않으며, 유람선 비용에 상당하는 기념품 세트로 대체 제공)',
+          maps: [{ label: '안탈리아 마리나 항구', q: 'Antalya Old City Marina' }]
+        }
+      ],
+      tip: { l: '4일차 팁', x: '안탈리아 구시가지는 매끄러운 자갈길이 많으니 발 편한 운동화를 신고, 유람선 탑승 시 바닷바람에 대비해 가벼운 겉옷을 챙기세요.' }
+    },
+
+    {
+      title: '안탈리아 · 파묵칼레 석회붕 & 온천',
+      stops: [
+        {
+          t: '아침 · 파묵칼레 이동', tag: '조식 호텔식', art: 'hotel',
+          n: '조식(호텔식) 후 안탈리아 출발 → 파묵칼레 이동',
+          d: '조식 후 전용 버스를 타고 \'목화성\'이라는 뜻을 가진 순백의 온천 휴양지 파묵칼레로 이동해요.',
+          maps: [{ label: '파묵칼레', q: 'Pamukkale Turkey' }],
+          transit: {
+            mode: '안탈리아 → 파묵칼레 이동', lines: ['BUS'], time: '버스 약 3시간 30분 소요',
+            steps: [
+              '전용 버스로 안탈리아에서 파묵칼레까지 약 3시간 30분 이동해요.'
+            ],
+            map: 'Pamukkale Denizli Turkey'
+          }
+        },
+        {
+          t: '점심 · 중식 특식', tag: '피르졸라 + 와인 1잔', art: 'food',
+          n: '중식 특식 — 현지식 피르졸라(양갈비) + 와인 1잔',
+          d: '파묵칼레 도착 후 숯불에 구운 가장 맛있는 양갈비 구이 케밥 피르졸라와 와인 1잔으로 점심 식사를 즐겨요.',
+          maps: [{ label: '파묵칼레 타운', q: 'Pamukkale Town Denizli' }]
+        },
+        {
+          t: '오후 1 · 세계유산', tag: '석회붕 · 고대도시', art: 'pamukkale',
+          n: '파묵칼레 석회붕 & 고대도시 히에라폴리스 (Hierapolis)',
+          d: '자연이 빚어낸 순백색 계단식 온천 석회붕과 성스러운 도시의 대명사 고대 로마 유적 히에라폴리스를 둘러봐요.',
+          maps: [
+            { label: '파묵칼레 석회붕', q: 'Pamukkale Travertines' },
+            { label: '히에라폴리스', q: 'Hierapolis Pamukkale' }
+          ]
+        },
+        {
+          t: '오후 2 · 스페셜포함', tag: '스페셜포함 · 카트투어', art: 'jeep',
+          n: '[스페셜포함] 파묵칼레 카트투어 (약 40~50분 소요)',
+          d: '전기 카트를 타고 넓은 히에라폴리스 고대 유적지를 편하고 여유롭게 둘러봐요. (추가 요금 없음 / 개별 요금 기준 성인·아동 60 EUR / 미이용 시 석회붕 지역 자유시간)',
+          maps: [{ label: '히에라폴리스 유적지', q: 'Hierapolis Ancient City Pamukkale' }]
+        },
+        {
+          t: '저녁 · 온천호텔', tag: '석식 호텔식 · 온천 숙박', art: 'spa',
+          n: '석식(호텔식) 및 이색 체험 파묵칼레 온천호텔 숙박',
+          d: '파묵칼레의 천연 온천수를 이용하는 온천호텔에서 여행의 피로를 풀며 힐링해요.',
+          maps: [{ label: '파묵칼레 온천호텔 지역', q: 'Pamukkale Thermal Hotels' }]
+        }
+      ],
+      tip: { l: '5일차 핵심 체크', x: '① 석회붕 구간은 맨발로 걸어야 하므로 발을 닦을 작은 수건과 여분 양말을 챙기세요. ② 파묵칼레 온천호텔 수영장 이용 시 수영복과 수모가 필요해요.' }
+    },
+
+    {
+      title: '파묵칼레 → 에페소 → 이즈미르 → 이스탄불',
+      stops: [
+        {
+          t: '아침 · 파묵칼레', tag: '조식 호텔식', art: 'hotel',
+          n: '조식(호텔식) 및 파묵칼레 출발 → 에페소 이동',
+          d: '파묵칼레 호텔 조식 후 전용 버스로 화려한 고대 로마 유적 도시 에페소로 이동해요.',
+          maps: [{ label: '에페소(셀주크)', q: 'Selcuk Izmir Turkey' }],
+          transit: {
+            mode: '파묵칼레 → 에페소 이동', lines: ['BUS'], time: '버스 약 2시간 30분 소요',
+            steps: [
+              '전용 버스로 파묵칼레에서 에페소 지역까지 약 2시간 30분 이동해요.'
+            ],
+            map: 'Ephesus Ancient City Turkey'
+          }
+        },
+        {
+          t: '점심 · 중식', tag: '현지식[한식]', art: 'food',
+          n: '중식 — 현지식[한식]',
+          d: '에페소 도착 후 한식 메뉴로 든든하게 점심 식사를 즐겨요.',
+          maps: [{ label: '셀주크 타운', q: 'Selcuk Town Izmir' }]
+        },
+        {
+          t: '오후 1 · 유적 입장 포함', tag: '세계문화유산 · 입장포함', art: 'ruins',
+          n: '고대도시 에페소 (Ephesos) — 대극장 · 셀수스 도서관 · 하드리아누스 신전 · 아카디우스 도로',
+          d: '화려한 고대 로마를 만나는 에페소 역사 유적지 입장 포함 코스예요. 기원전 3세기 헬레니즘 시대에 만들어진 원형 대극장, 전면부의 뼈대만 남았지만 아름다운 셀수스 도서관, 두 번째로 하드리아누스 황제에게 바쳐진 신전, 헬레니즘 시대의 쇼핑거리 아카디우스 도로를 차례로 관람해요.',
+          maps: [
+            { label: '에페소 고대도시', q: 'Ephesus Ancient City Turkey' },
+            { label: '셀수스 도서관', q: 'Library of Celsus Ephesus' },
+            { label: '에페소 대극장', q: 'Great Theatre of Ephesus' }
+          ]
+        },
+        {
+          t: '오후 2 · 스페셜 포함', tag: '스페셜포함 · 성지', art: 'ruins',
+          n: '[스페셜 포함] 사도요한의 교회 (Basilica of St. John)',
+          d: '예수의 제자 사도 요한의 무덤이 있는 곳으로, 6세기 비잔틴 시대에 세워진 대성당 유적을 둘러봐요.',
+          maps: [{ label: '사도요한의 교회', q: 'Basilica of St. John Selcuk' }]
+        },
+        {
+          t: '17:35 – 18:55 (예정)', tag: '국내선 항공', art: 'flight',
+          n: '에페소 → 이즈미르 공항 이동 후 이스탄불행 국내선 탑승 [VF3069]',
+          d: '전용 버스로 이즈미르 공항까지 약 1시간 이동한 뒤, 국내선 항공편(약 1시간 10분 소요)으로 이스탄불로 복귀해요.',
+          maps: [
+            { label: '이즈미르 공항', q: 'Izmir Adnan Menderes Airport' },
+            { label: '이스탄불 공항', q: 'Istanbul Airport' }
+          ],
+          transit: {
+            mode: '전용버스 + 국내선 항공', lines: ['BUS', 'VF2'], time: '버스 1시간 + 비행 1시간 10분',
+            steps: [
+              '에페소 → 이즈미르 공항 전용버스 이동 (약 1시간 소요)',
+              '[VF3069] 17:35 이즈미르 출발 → 18:55 이스탄불 도착 (예정, 현지 사정 따라 변동 가능)',
+              '기상 악화로 공항 폐쇄 시 버스로 이동하며, 항공시간·좌석 상황에 따라 늦은 저녁편 또는 타 도시 출/도착 항공편으로 진행될 수 있어요.'
+            ],
+            alt: '국내선 위탁수하물은 15KG까지 무료이며 초과 시 추가 요금이 부과돼요! (에페소 쇼핑 물품 무게 유의)',
+            map: 'Izmir Adnan Menderes Airport'
+          }
+        },
+        {
+          t: '저녁 · 이스탄불', tag: '석식 현지식', art: 'food',
+          n: '이스탄불 도착 후 석식(현지식) 및 호텔 휴식',
+          d: '이스탄불 도착 후 현지식으로 석식을 마치고 호텔에 체크인해 휴식을 취해요.',
+          maps: [{ label: '이스탄불', q: 'Istanbul Turkey' }]
+        }
+      ],
+      tip: { l: '6일차 핵심 체크', x: '① 국내선[VF3069] 위탁수하물 15kg 무료 한도를 반드시 확인하세요. ② 에페소 유적지는 대리석 바닥이 매끄러우므로 접지력 좋은 운동화를 착용하세요.' }
+    },
+
+    {
+      title: '이스탄불 — 궁전 · 성당 · 모스크 · 보스포러스 전세선',
+      stops: [
+        {
+          t: '아침 · 조식', tag: '조식 호텔식', art: 'hotel',
+          n: '조식(호텔식) 후 이스탄불 시내 관광 출발',
+          d: '※ 이스탄불 일정은 현지 사정에 따라 순서가 바뀔 수 있으나 빠지는 부분은 없이 진행됩니다.',
+          maps: [{ label: '이스탄불 구시가지', q: 'Sultanahmet Istanbul' }]
+        },
+        {
+          t: '오전 · 내부관람', tag: '궁전 내부관람 · 히포드럼', art: 'palace',
+          n: '돌마바흐체 궁전 (내부관람) & 히포드럼',
+          d: '막대한 예산으로 지어진 호화로운 오스만 궁전 돌마바흐체 궁전(Dolmabahçe Palace)을 내부관람하고, 고대 로마 시대의 마차 경기장 히포드럼(Hippodrome) 광장을 둘러봐요.',
+          maps: [
+            { label: '돌마바흐체 궁전', q: 'Dolmabahce Palace Istanbul' },
+            { label: '히포드럼 광장', q: 'Hippodrome of Constantinople Istanbul' }
+          ]
+        },
+        {
+          t: '오전~오후 · 사원·성당', tag: '성 소피아 내부관람', art: 'mosque',
+          n: '성 소피아 성당 (내부관람) & 블루 모스크 (술탄아흐메트 모스크)',
+          d: '이스탄불의 상징 성 소피아 성당(St. Sophia Cathedral)을 내부관람하고, 이슬람 세력의 우위를 상징하는 블루 모스크(Blue Mosque)의 아름다운 돔과 타일을 감상해요.',
+          maps: [
+            { label: '성 소피아 성당', q: 'Hagia Sophia Istanbul' },
+            { label: '블루 모스크', q: 'Blue Mosque Istanbul' }
+          ]
+        },
+        {
+          t: '점심 · 중식 특식', tag: '루프탑레스토랑+바클라바', art: 'food',
+          n: '중식 특식 — 현지식 루프탑 레스토랑 + 바클라바',
+          d: '짙은 풍미 달콤한 끝, 맛보다 더한 뷰! 환상적인 전경을 자랑하는 루프탑 레스토랑에서 식사하고 터키 대표 전통 디저트 바클라바를 맛봐요.',
+          maps: [{ label: '술탄아흐메트 루프탑 거리', q: 'Sultanahmet Rooftop Restaurants Istanbul' }]
+        },
+        {
+          t: '오후 · 전세선 유람', tag: '보스포러스 전세선', art: 'cruise',
+          n: '보스포러스 해협 *전세선* 유람 (The Bosphorus Strait)',
+          d: '유럽과 아시아 사이에 위치한 보스포러스 해협을 전용 전세선을 타고 여유롭게 항해하며 해안 궁전과 대교를 감상해요.',
+          maps: [
+            { label: '보스포러스 해협', q: 'Bosphorus Strait Istanbul' },
+            { label: '에미뇌뉘 선착장', q: 'Eminonu Ferry Terminal Istanbul' }
+          ],
+          transit: {
+            mode: '보스포러스 해협 전세선', lines: ['BOAT'], time: '전세선 유람 투어',
+            steps: [
+              '전용 전세선에 탑승해 유럽·아시아 양안의 보스포러스 해협 명소를 감상해요.'
+            ],
+            map: 'Bosphorus Strait Istanbul'
+          }
+        },
+        {
+          t: '저녁 · 석식', tag: '현지식[한식]', art: 'food',
+          n: '석식 — 현지식[한식]',
+          d: '주간 관광을 마친 뒤 현지식[한식]으로 든든하게 저녁 식사를 해요.',
+          maps: [{ label: '이스탄불 시내', q: 'Istanbul Turkey' }]
+        },
+        {
+          t: '야간 · 선택관광', tag: '선택 70 EUR · 야경', art: 'night',
+          n: '[하나팩2.0] 이스탄불 야간투어 (선택관광 · 약 2시간)',
+          d: '젊음이들의 거리 카라쿄이와 야경이 아름다운 술탄 아흐메트 지구를 야간에 관광하며 카페에서 맥주(또는 음료)와 간단한 다과가 제공돼요. [예시 스케줄: 19:00 갈라타 타워(외관) 근처 자유시간 → 19:40 카라쿄이 거리 관광 → 20:10 카페 맥주/음료·다과 → 20:40 트램·버스로 술탄아흐메트 광장 이동 후 구시가지 야간 관광 → 21:30 호텔 이동] (요금: 성인/아동 70 EUR, 최소 10명 / 미선택 시 호텔 휴식, 추가 경비 없음)',
+          maps: [
+            { label: '갈라타 타워', q: 'Galata Tower Istanbul' },
+            { label: '카라쿄이', q: 'Karakoy Istanbul' },
+            { label: '술탄아흐메트 광장', q: 'Sultanahmet Square Istanbul' }
+          ]
+        }
+      ],
+      tip: { l: '7일차 핵심 체크', x: '① 돌마바흐체 궁전과 성 소피아 성당은 내부관람이 포함돼요. ② 모스크 입장 시 여성은 머리카락을 가리는 스카프와 긴 하의를 착용하세요. ③ 보스포러스 전세선 유람 시 강바람이 차가우니 방한 외투를 꼭 챙기세요.' }
+    },
+
+    {
+      title: '이스탄불 — 고고학 박물관 · 톱카프 궁전 · 그랜드 바자르 · 귀국',
+      stops: [
+        {
+          t: '아침 · 조식', tag: '조식 호텔식', art: 'hotel',
+          n: '조식(호텔식) 후 이스탄불 구시가지 관광 출발',
+          d: '호텔 조식을 마친 뒤 고대 유물과 오스만 제국의 역사가 살아 숨 쉬는 이스탄불 구시가지 명소 투어를 시작해요.',
+          maps: [{ label: '술탄아흐메트', q: 'Sultanahmet Istanbul' }]
+        },
+        {
+          t: '오전 · 박물관·궁전', tag: '알렉산더 석관 · 술탄 거주지', art: 'palace',
+          n: '이스탄불 고고학 박물관 & 톱카프 궁전 (Topkapi Palace)',
+          d: '알렉산더 대왕 석관으로 유명한 이스탄불 고고학 박물관(National Archaeological Museum)과 오스만 술탄들의 거주지였던 톱카프 궁전을 관람해요.',
+          maps: [
+            { label: '이스탄불 고고학 박물관', q: 'Istanbul Archaeology Museums' },
+            { label: '톱카프 궁전', q: 'Topkapi Palace Istanbul' }
+          ]
+        },
+        {
+          t: '점심 · 중식 특식', tag: '현지식 이스켄데르 케밥', art: 'food',
+          n: '중식 특식 — 현지식 이스켄데르 케밥',
+          d: '백종원 최애 케밥으로 유명한 튀르키예 대표 별미 이스켄데르 케밥(구운 고기 위에 토마토 소스와 버터, 요거트를 곁들인 요리)으로 점심 식사를 즐겨요.',
+          maps: [{ label: '이스탄불 구시가지', q: 'Sultanahmet Istanbul' }]
+        },
+        {
+          t: '오후 1 · 전통시장', tag: '지붕 있는 시장', art: 'bazaar',
+          n: '그랜드 바자르 (Grand Bazar)',
+          d: '수천 개의 상점이 이어진 세계 최대 규모의 지붕 있는 전통 시장 그랜드 바자르에서 활기찬 현지 분위기와 기념품을 구경해요.',
+          maps: [{ label: '그랜드 바자르', q: 'Grand Bazaar Istanbul' }]
+        },
+        {
+          t: '오후 2 · 케이블카·커피', tag: '왕복 케이블카 · 커피 제공', art: 'coffee',
+          n: '피에르 로티 언덕 & 튀르키예(터키)의 커피',
+          d: '왕복 케이블카 포함! 아름다운 바다(골든혼)와 이스탄불 전경을 한눈에 볼 수 있는 피에르 로티 언덕에 올라 간식으로 제공되는 튀르키예 커피 한 잔을 즐겨요.',
+          maps: [
+            { label: '피에르 로티 언덕', q: 'Pierre Loti Hill Istanbul' },
+            { label: '에위프 케이블카', q: 'Eyup Teleferik Station Istanbul' }
+          ]
+        },
+        {
+          t: '저녁 · 석식·공항', tag: '석식 현지식 · 공항 이동', art: 'airport',
+          n: '석식(현지식) 후 이스탄불 공항(IST)으로 이동',
+          d: '현지식으로 저녁 식사를 마친 뒤 귀국편 탑승을 위해 이스탄불 국제공항으로 이동해요.',
+          maps: [{ label: '이스탄불 국제공항(IST)', q: 'Istanbul Airport' }]
+        },
+        {
+          t: '21:55 현지 시각', tag: '귀국 직항편 · 기내숙박', art: 'flight',
+          n: '이스탄불(IST) 출발 — 대한항공 KE0956 (기내숙박)',
+          d: '이스탄불 국제공항에서 출국 수속 후 서울 인천행 대한항공 직항편에 탑승해 기내숙박으로 귀국길에 올라요.',
+          maps: [{ label: '이스탄불 국제공항(IST)', q: 'Istanbul Airport' }],
+          transit: {
+            mode: '귀국 직항편 (기내숙박)', lines: ['KE'], time: '비행 10시간 00분 소요',
+            steps: [
+              '12/19(토) 21:55 이스탄불(IST) 출발 → 12/20(일) 13:55 서울 인천(ICN) 제2터미널 도착 (+1일)'
+            ],
+            map: 'Istanbul Airport'
+          }
+        }
+      ],
+      tip: { l: '8일차 핵심 체크', x: '① 피에르 로티 언덕은 왕복 케이블카와 커피 한 잔이 간식으로 제공됩니다. ② 그랜드 바자르는 골목이 매우 복잡하므로 일행과 함께 이동하고 가이드가 안내한 집합 장소와 시간을 꼭 확인하세요.' }
+    },
+
+    {
+      title: '인천국제공항(T2) 도착 · 귀가',
+      stops: [
+        {
+          t: '오전 · 기내', tag: '기내 휴식', art: 'flight',
+          n: '대한항공 KE0956 기내 비행 및 기내식',
+          d: '한국 시각(+6시간)에 맞춰 휴식을 취하며 기내식을 즐기고 입국 서류를 미리 점검해요.',
+          maps: [{ label: '인천국제공항 제2여객터미널', q: 'Incheon International Airport Terminal 2' }]
+        },
+        {
+          t: '13:55 한국 시각', tag: '귀국 도착', art: 'home',
+          n: '인천국제공항 제2여객터미널(T2) 도착 및 해산',
+          d: '출국했던 곳과 동일한 제2여객터미널(T2)로 도착해요. 수하물을 찾은 뒤 안전하게 귀가합니다.',
+          maps: [{ label: '인천공항 제2여객터미널', q: 'Incheon International Airport Terminal 2' }]
+        }
+      ],
+      tip: { l: '9일차 팁', x: '출·귀국 모두 인천공항 제2여객터미널(T2)입니다! 공항 리무진이나 주차장·마중 차량 이용 시 제2여객터미널을 확인하세요.' }
+    }
+  ];
+
+  DAYS.forEach(function (d, i) {
+    d.no = i + 1;
+    d.date = new Date(2026, 11, 12 + i);
+  });
+
+  /* 정보 탭: 일자별 핵심 명소 상세 가이드 */
+  var SPOTS = [
+    {
+      day: 1, color: 'var(--l1)', dayTitle: '인천 출발 · 이스탄불 도착 (12/12 토)',
+      items: [
+        {
+          art: 'airport', name: '이스탄불 국제공항 (IST)', en: 'Istanbul Airport',
+          hours: '24시간 운영', fee: '입국 무비자 (90일)', station: '이스탄불 유럽 지구 북서부',
+          desc: '동유럽과 서아시아를 잇는 초대형 허브 공항이에요. 입국 심사 후 수하물을 찾고 다음 날 이른 국내선 이동을 위해 호텔로 이동해요.',
+          tip: '공항 내 무료 Wi-Fi는 여권 스캔 키오스크에서 인증 코드를 발급받아 1시간 동안 이용할 수 있어요.',
+          map: 'Istanbul Airport'
+        }
+      ]
+    },
+    {
+      day: 2, color: 'var(--l2)', dayTitle: '카파도키아 핵심 투어 (12/13 일)',
+      items: [
+        {
+          art: 'cave', name: '괴레메 야외 박물관 (내부입장)', en: 'Göreme Open Air Museum',
+          hours: '08:00 – 17:00 (동절기 기준)', fee: '일정 포함 (내부입장)', station: '카파도키아 괴레메',
+          desc: '바위 속에 잠든 1,000년의 시간. 유네스코 세계문화유산으로 응회암 암벽을 파서 만든 초기 기독교 동굴 교회와 프레스코 벽화를 내부 입장해 관람해요.',
+          tip: '교회 내부는 벽화 보호를 위해 플래시 촬영이 금지되어 있어요.',
+          map: 'Goreme Open Air Museum'
+        },
+        {
+          art: 'cave', name: '버섯바위 파샤바 계곡 (내부입장)', en: 'Paşabağ Monks Valley',
+          hours: '08:00 – 17:00', fee: '일정 포함 (내부입장)', station: '카파도키아 아바노스 인근',
+          desc: '기묘한 바위들의 계곡. 수도사들이 은둔하던 곳으로, 위쪽은 단단한 현무암 모자를 쓰고 아래는 응회암 기둥으로 이루어진 버섯 모양 요정의 굴뚝이 장관이에요.',
+          tip: '바위 주변 흙길이 미끄러울 수 있으니 편한 운동화를 신으세요.',
+          map: 'Pasabag Monks Valley Cappadocia'
+        },
+        {
+          art: 'cave', name: '우츠히사르 & 로즈밸리 (외관관광)', en: 'Uçhisar Castle & Rose Valley',
+          hours: '상시 개방', fee: '일정 포함 (외관관광)', station: '카파도키아 우츠히사르·괴레메',
+          desc: '카파도키아에서 가장 높은 천연 바위산 요새 우츠히사르와 붉은 장밋빛 암석이 물결치는 로즈밸리 협곡의 파노라마 절경을 외관 감상해요.',
+          tip: '탁 트인 전망 포인트는 바람이 강하니 모자나 스카프가 날아가지 않게 주의하세요.',
+          map: 'Uchisar Castle Cappadocia'
+        },
+        {
+          art: 'wine', name: '투라산 와이너리 & [선택] 지프사파리', en: 'Turasan Winery & Jeep Safari',
+          hours: '주간 운영', fee: '와이너리 시음 포함 / 지프사파리 선택 80 EUR', station: '카파도키아 위르귀프 일대',
+          desc: '1943년 설립된 카파도키아 대표 와이너리 투어 및 시음과 더불어, 선택관광으로 지프차를 타고 숨겨진 기암괴석 협곡을 달리는 지프사파리(약 2시간)를 즐길 수 있어요.',
+          tip: '지프사파리 미선택 시 근처에서 자유시간을 갖게 됩니다.',
+          map: 'Turasan Winery Urgup'
+        }
+      ]
+    },
+    {
+      day: 3, color: 'var(--l3)', dayTitle: '카파도키아 · 코냐 · 아피온 (12/14 월)',
+      items: [
+        {
+          art: 'balloon', name: '[선택] 카파도키아 열기구 체험 + 기념 촬영', en: 'Cappadocia Hot Air Balloon Tour',
+          hours: '새벽 일출 시간대 (약 3시간)', fee: '선택관광 310 EUR (불가 시 파묵칼레 260 EUR 대체)', station: '카파도키아 상공',
+          desc: 'BBC 선정 죽기 전에 꼭 해봐야 할 액티비티로, 한국인 가이드 동행 하에 일출과 함께 열기구를 타고 투어 전·후 간단한 기념 촬영 서비스를 제공받아요.',
+          tip: '만 6세 이하는 안전상 탑승 불가하며, 새벽 상공은 영하권으로 매우 춥기 때문에 패딩·장갑·모자를 꼭 착용하세요.',
+          map: 'Goreme Cappadocia'
+        },
+        {
+          art: 'underground', name: '지하도시 데린구유', en: 'Derinkuyu Underground City',
+          hours: '08:00 – 17:00', fee: '일정 포함', station: '네브셰히르 데린구유',
+          desc: '땅속에 숨겨진 거대한 미로. 박해를 피해 지하 수십 미터 깊이까지 파내려간 고대 주거 공간과 환기구, 맷돌 문을 직접 탐험해요.',
+          tip: '천장이 낮고 좁은 통로가 많아 허리를 숙여 이동해야 하며, 폐소공포증이 있다면 입구에서 대기할 수 있어요.',
+          map: 'Derinkuyu Underground City'
+        },
+        {
+          art: 'mevlana', name: '메블라나 박물관 & 아피온 온천호텔', en: 'Mevlâna Museum & Afyon Thermal Hotel',
+          hours: '09:00 – 17:00', fee: '일정 포함', station: '콘야 · 아피온카라히사르',
+          desc: '튀르키예 수피즘 메블라나 교단의 본산지인 콘야 메블라나 박물관을 관람한 뒤, 양귀비 꽃의 도시 아피온 온천호텔에서 온천욕으로 휴식해요.',
+          tip: '메블라나 영묘 내부 입장 시 덧신을 착용하며, 온천호텔 수영장 이용 시 수영복과 수모가 필요해요.',
+          map: 'Mevlana Museum Konya'
+        }
+      ]
+    },
+    {
+      day: 4, color: 'var(--l4)', dayTitle: '아피온 · 안탈리아 (12/15 화)',
+      items: [
+        {
+          art: 'food', name: '해안절벽식당 생선코스요리 특식', en: 'Antalya Cliffside Seafood Restaurant',
+          hours: '중식 특식 제공', fee: '일정 포함 (현지식 생선코스요리)', station: '안탈리아 해안 절벽 일대',
+          desc: '아피온 시내 간단관광 후 버스로 약 4시간 이동해 만나는 안탈리아 대표 지중해식 해산물 레스토랑으로, 바다 절벽 전망과 함께 생선코스요리를 즐겨요.',
+          tip: '지중해 햇살이 강하므로 선글라스를 챙기면 야외 해안 풍경을 눈부심 없이 감상할 수 있어요.',
+          map: 'Antalya Kaleici Cliff Restaurant'
+        },
+        {
+          art: 'arch', name: '하드리아누스의 문 & 이블리탑', en: 'Hadrian\'s Gate & Yivli Minaret',
+          hours: '상시 개방', fee: '일정 포함', station: '안탈리아 구시가지(칼레이치)',
+          desc: '로마 황제 하드리아누스를 기리기 위한 대리석 개선문과 \'틈이 있다\'는 뜻의 푸른 빛이 감도는 안탈리아의 상징 이블리탑을 둘러봐요.',
+          tip: '구시가지 골목은 둥근 자갈길이 많아 발목이 편한 운동화를 신으면 산책하기 훨씬 좋아요.',
+          map: 'Hadrian\'s Gate Antalya'
+        },
+        {
+          art: 'cruise', name: '[스페셜포함] 안탈리아 유람선', en: 'Antalya Marina Boat Tour',
+          hours: '주간 운항', fee: '스페셜포함 (추가 요금 없음)', station: '안탈리아 마리나 항구',
+          desc: '안탈리아 마리나 항구에서 유람선을 타고 아름다운 지중해 바다를 투어해요. 기상 악화 또는 구명조끼 미구비 시 안전을 위해 진행하지 않으며, 유람선 비용에 상당하는 기념품 세트로 대체 제공돼요.',
+          tip: '해상 바람에 대비해 바람막이 겉옷을 준비하고, 배 난간 이동 시 안전 수칙을 지켜주세요.',
+          map: 'Antalya Old City Marina'
+        }
+      ]
+    },
+    {
+      day: 5, color: 'var(--l5)', dayTitle: '파묵칼레 (12/16 수)',
+      items: [
+        {
+          art: 'pamukkale', name: '파묵칼레 석회붕 & 히에라폴리스', en: 'Pamukkale & Hierapolis',
+          hours: '08:00 – 18:00 (동절기 기준)', fee: '일정 포함 (개별 약 30 EUR)', station: '데니즐리 파묵칼레',
+          desc: '목화성이라는 뜻을 가진 순백색 계단식 온천 석회붕과 그 위쪽 고대 로마·비잔틴 온천 휴양 도시 히에라폴리스 유적이 어우러진 유네스코 세계복합유산이에요.',
+          tip: '석회붕 보행 구간은 맨발로 걸어야 하며 바닥이 울퉁불퉁해요. 겨울철에는 발이 시릴 수 있으니 작은 수건과 따뜻한 양말을 바로 신을 수 있게 준비하세요.',
+          map: 'Pamukkale Travertines'
+        },
+        {
+          art: 'jeep', name: '[스페셜포함] 파묵칼레 카트투어 & 온천호텔', en: 'Pamukkale Cart Tour & Thermal Hotel',
+          hours: '약 40~50분 소요', fee: '스페셜포함 (추가 요금 없음 / 개별 기준 60 EUR)', station: '파묵칼레 · 히에라폴리스 일대',
+          desc: '전기 카트를 타고 넓은 히에라폴리스 고대 유적지를 편하고 여유롭게 둘러본 뒤, 파묵칼레 천연 온천수를 이용하는 온천호텔에서 숙박해요.',
+          tip: '카트투어 미이용 시 석회붕 지역에서 자유시간을 가지며, 온천호텔 이용을 위해 수영복과 수모를 지참하세요.',
+          map: 'Hierapolis Pamukkale'
+        }
+      ]
+    },
+    {
+      day: 6, color: 'var(--l6)', dayTitle: '파묵칼레 · 에페소 · 이즈미르 · 이스탄불 (12/17 목)',
+      items: [
+        {
+          art: 'ruins', name: '고대도시 에페소 (대극장 · 셀수스 도서관 · 하드리아누스 신전 · 아카디우스 도로)', en: 'Ephesus Ancient City (Ephesos)',
+          hours: '08:00 – 17:30 (동절기 기준)', fee: '에페소 역사 유적지 입장 포함', station: '이즈미르 셀주크 인근',
+          desc: '화려한 고대 로마를 만나는 유적지예요. 기원전 3세기 헬레니즘 시대에 만들어진 원형 대극장, 전면부의 뼈대만 남았지만 아름다운 셀수스 도서관, 두 번째로 하드리아누스 황제에게 바쳐진 신전, 헬레니즘 시대의 쇼핑거리 아카디우스 도로를 관람해요.',
+          tip: '유적지 내 화장실은 입구와 출구 쪽에만 있으므로 관람 시작 전에 미리 다녀오세요.',
+          map: 'Ephesus Ancient City Turkey'
+        },
+        {
+          art: 'ruins', name: '[스페셜 포함] 사도요한의 교회', en: 'Basilica of St. John',
+          hours: '08:30 – 17:30', fee: '스페셜 포함', station: '셀주크 아야술룩 언덕',
+          desc: '사도 요한의 무덤이 있는 곳으로, 6세기 비잔틴 시대에 건립된 대성당 유적과 주변 풍경을 둘러봐요.',
+          tip: '언덕 위에서 내려다보는 셀주크 평야와 아르테미스 신전 터 풍경이 탁 트여 있어요.',
+          map: 'Basilica of St. John Selcuk'
+        }
+      ]
+    },
+    {
+      day: 7, color: 'var(--l7)', dayTitle: '이스탄불 핵심 투어 (12/18 금)',
+      items: [
+        {
+          art: 'palace', name: '돌마바흐체 궁전 (내부관람) & 히포드럼', en: 'Dolmabahçe Palace & Hippodrome',
+          hours: '09:00 – 17:00 (월 휴관)', fee: '돌마바흐체 내부관람 포함', station: '이스탄불 베식타시 · 술탄 아흐메트',
+          desc: '막대한 예산으로 지어진 호화로운 오스만 궁전 돌마바흐체 궁전을 내부관람하고, 고대 로마 시대의 마차 경기장 히포드럼 광장을 함께 둘러봐요.',
+          tip: '돌마바흐체 궁전 내부는 사진 촬영이 엄격히 제한되며, 입장 시 신발 위에 비닐 덧신을 착용해요.',
+          map: 'Dolmabahce Palace Istanbul'
+        },
+        {
+          art: 'mosque', name: '성 소피아 성당 (내부관람) & 블루 모스크', en: 'St. Sophia Cathedral & Blue Mosque',
+          hours: '예배 시간 제외 관람 가능', fee: '성 소피아 내부관람 포함', station: '이스탄불 술탄 아흐메트 광장',
+          desc: '이스탄불의 상징 성 소피아 성당을 내부관람하고, 이슬람 세력의 우위를 상징하는 블루 모스크(술탄아흐메트 모스크)의 웅장한 돔과 푸른 타일을 감상해요.',
+          tip: '여성은 머리를 가리는 스카프와 긴 하의를 반드시 준비하세요. 금요일 정오에는 이슬람 합동 예배로 입장 대기 시간이 길어질 수 있어요.',
+          map: 'Hagia Sophia Istanbul'
+        },
+        {
+          art: 'cruise', name: '보스포러스 *전세선* 유람 & [선택] 야간투어', en: 'Bosphorus Private Boat & Night Tour',
+          hours: '주간 전세선 / 야간 19:00–21:30', fee: '전세선 포함 / 야간투어 선택 70 EUR', station: '보스포러스 해협 · 갈라타 · 카라쿄이',
+          desc: '루프탑 레스토랑+바클라바 중식 특식 후 전용 전세선으로 보스포러스 해협을 유람해요. 저녁에는 선택관광으로 갈라타 타워(외관), 카라쿄이 카페(맥주/음료+다과), 술탄아흐메트 야간투어(70 EUR)를 즐길 수 있어요.',
+          tip: '12월 해협 위와 야간 투어 시간대는 바람이 매우 차가우니 패딩과 목도리·장갑을 따뜻하게 챙기세요.',
+          map: 'Bosphorus Cruise Istanbul'
+        }
+      ]
+    },
+    {
+      day: 8, color: 'var(--l8)', dayTitle: '이스탄불 — 박물관 · 궁전 · 바자르 · 피에르 로티 (12/19 토)',
+      items: [
+        {
+          art: 'palace', name: '이스탄불 고고학 박물관 & 톱카프 궁전', en: 'National Archaeological Museum & Topkapi Palace',
+          hours: '09:00 – 17:30 (화 휴관)', fee: '일정 포함', station: '이스탄불 술탄 아흐메트',
+          desc: '알렉산더 대왕 석관으로 유명한 이스탄불 고고학 박물관과 오스만 제국 술탄들의 거주지였던 톱카프 궁전을 함께 관람해요.',
+          tip: '궁전 부지가 넓고 야외 정원 이동이 많으니 따뜻한 외투를 입고 관람하세요.',
+          map: 'Istanbul Archaeology Museums'
+        },
+        {
+          art: 'bazaar', name: '그랜드 바자르 (Grand Bazar)', en: 'Grand Bazaar Istanbul',
+          hours: '08:30 – 19:00 (일 휴무)', fee: '무료', station: '이스탄불 베야지트',
+          desc: '수천 개 상점이 미로처럼 모인 지붕 있는 전통 시장 그랜드 바자르에서 터키 전통 공예품과 기념품을 구경해요.',
+          tip: '그랜드 바자르는 골목이 넓고 복잡해 일행과 떨어지지 않게 주의하고, 정해진 집합 시간과 출구 번호를 미리 확인해 두세요.',
+          map: 'Grand Bazaar Istanbul'
+        },
+        {
+          art: 'coffee', name: '피에르 로티 언덕 & 튀르키예의 커피', en: 'Pierre Loti Hill & Turkish Coffee',
+          hours: '주간 개방', fee: '왕복 케이블카 포함 · 커피 1잔 간식 제공', station: '이스탄불 에위프(Eyüp)',
+          desc: '왕복 케이블카를 타고 아름다운 바다(골든혼)와 이스탄불 전경이 한눈에 내려다보이는 피에르 로티 언덕에 올라 간식으로 제공되는 튀르키예 전통 커피를 즐겨요.',
+          tip: '터키식 커피는 곱게 간 원두 가루를 가라앉혀 마시는 방식이므로 바닥의 찌꺼기까지 마시지 않도록 천천히 음미해 보세요.',
+          map: 'Pierre Loti Hill Istanbul'
+        }
+      ]
+    }
+  ];
+
+  var PACK = [
+    {
+      g: '서류 · 항공 · 돈',
+      items: [
+        ['p1', '여권 (유효기간 입국일 기준 6개월 이상 확인)'],
+        ['p2', '항공권 E-티켓 · 여행자보험 증권 (국내선 위탁수하물 15kg 한도 주의)'],
+        ['p3', '여권 사본 및 여권용 사진 2매 (분실 대비)'],
+        ['p4', '유로(EUR) 또는 달러(USD) 현금 (선택관광·현지 경비용)'],
+        ['p5', '해외 결제 카드 (트래블월렛 등) + 소액 리라(TRY) 환전용 현금']
+      ]
+    },
+    {
+      g: '12월 겨울 방한 의류',
+      items: [
+        ['p6', '경량 패딩 또는 두꺼운 겨울 코트 (카파도키아·아피온 영하권 대비)'],
+        ['p7', '히트텍(내복) 및 겹쳐 입기 좋은 니트·플리스'],
+        ['p8', '목도리, 장갑, 방한 모자(비니) — 열기구·해협 크루즈 필수'],
+        ['p9', '접이식 우산 또는 방수 바람막이 (12월 이스탄불 겨울비 대비)'],
+        ['p10', '모스크 입장용 스카프(여성) 및 무릎 아래 긴바지·긴치마']
+      ]
+    },
+    {
+      g: '신발 · 온천 · 투어 용품',
+      items: [
+        ['p11', '바닥이 미끄럽지 않고 발 편한 운동화·트레킹화'],
+        ['p12', '수영복 및 수모 (아피온·파묵칼레 온천 호텔 이용 시)'],
+        ['p13', '작은 수건 및 여분 양말 (파묵칼레 석회붕 맨발 체험 후 발 닦기용)'],
+        ['p14', '장거리 버스 이동용 목베개 · 안대 · 슬리퍼']
+      ]
+    },
+    {
+      g: '전자기기 · 위생 · 상비약',
+      items: [
+        ['p15', '220V 충전기 · 멀티어댑터 · 보조배터리 (반드시 기내 휴대)'],
+        ['p16', '로밍 또는 튀르키예 eSIM 설정 완료'],
+        ['p17', '고보습 크림, 립밤, 선크림, 선글라스 (건조한 고원·지중해 햇살)'],
+        ['p18', '상비약 (멀미약, 감기약, 소화제, 지사제, 진통제, 밴드)'],
+        ['p19', '물티슈, 휴대용 티슈 (공중화장실 이용 시 유용)']
+      ]
+    }
+  ];
+
+  function defaults() {
+    return {
+      checks: {}, extra: {}, memos: {},
+      trip: {
+        out: '12/12(토) 13:55 인천(ICN) → 20:05 이스탄불(IST) · 아시아나 OZ0551',
+        back: '12/19(토) 21:55 이스탄불(IST) → 12/20(일) 13:55 인천(ICN) · 대한항공 KE0956',
+        hotel: '전 일정 호텔 7박 (카파도키아 동굴 호텔 포함) · 국내선 2회 + 전용버스'
+      },
+      pack: { done: {}, custom: [] },
+      shop: { done: {}, custom: [] },
+      fx: {
+        eurKrw: 1520,
+        tryKrw: 42,
+        people: 4,
+        opt: { jeep: false, balloon: true, night: false },
+        updatedAt: ''
+      }
+    };
+  }
+  var mem = null;
+  function load() {
+    var base = defaults();
+    var saved = null;
+    try { var s = localStorage.getItem(KEY); if (s) saved = JSON.parse(s); } catch (e) { saved = null; }
+    if (!saved) saved = mem;
+    if (saved && typeof saved === 'object') {
+      if (saved.checks) base.checks = saved.checks;
+      if (saved.extra) base.extra = saved.extra;
+      if (saved.memos) base.memos = saved.memos;
+      if (saved.trip) base.trip = saved.trip;
+      if (saved.pack) base.pack = saved.pack;
+      if (saved.shop) base.shop = saved.shop;
+      if (saved.fx) base.fx = saved.fx;
+    }
+    var dt = defaults().trip;
+    base.trip = base.trip || {};
+    for (var tk in dt) { if (!base.trip[tk]) base.trip[tk] = dt[tk]; }
+    base.pack = base.pack || { done: {}, custom: [] };
+    base.pack.done = base.pack.done || {};
+    base.pack.custom = base.pack.custom || [];
+    base.shop = base.shop || { done: {}, custom: [] };
+    base.shop.done = base.shop.done || {};
+    base.shop.custom = base.shop.custom || [];
+    var dfx = defaults().fx;
+    base.fx = base.fx || dfx;
+    if (!base.fx.eurKrw) base.fx.eurKrw = dfx.eurKrw;
+    if (!base.fx.tryKrw) base.fx.tryKrw = dfx.tryKrw;
+    if (!base.fx.people) base.fx.people = dfx.people;
+    base.fx.opt = base.fx.opt || dfx.opt;
+    return base;
+  }
+  var state = load();
+  function save() {
+    mem = state;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 샌드박스 제한 시 메모리 유지 */ }
+  }
+
+  /* 안전한 DOM 생성 헬퍼 */
+  function appendChildSafe(parent, child) {
+    if (child == null || child === false) return;
+    if (Array.isArray(child)) {
+      child.forEach(function (item) { appendChildSafe(parent, item); });
+      return;
+    }
+    parent.append(child.nodeType ? child : document.createTextNode(String(child)));
+  }
+  function h(tag, props) {
+    var e = document.createElement(tag);
+    if (props) {
+      for (var k in props) {
+        var v = props[k];
+        if (k === 'class') e.className = v;
+        else if (k === 'text') e.textContent = v;
+        else if (k === 'html') e.innerHTML = v;
+        else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+        else if (v === true) e.setAttribute(k, '');
+        else if (v !== false && v != null) e.setAttribute(k, v);
+      }
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      appendChildSafe(e, arguments[i]);
+    }
+    return e;
+  }
+  function $(id) { return document.getElementById(id); }
+  function uid() { return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function dateText(d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WD[d.getDay()] + '요일'; }
+  function makeArt(key) {
+    return h('div', { class: 'stop-art', html: ILLUST[key] || ILLUST.ruins });
+  }
+
+  /* 헤더: D-day 계산 */
+  function renderDday() {
+    var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    var diff = Math.round((DAYS[0].date - t0) / 864e5);
+    var lastDiff = Math.round((DAYS[DAYS.length - 1].date - t0) / 864e5);
+    var txt;
+    if (diff > 0) txt = 'D-' + diff;
+    else if (diff === 0) txt = 'D-DAY';
+    else if (lastDiff >= 0) txt = (1 - diff) + '일째';
+    else txt = '여행 완료';
+    $('dday').textContent = txt;
+  }
+
+  /* 현재 상태 변수 */
+  var curTab = 'plan';
+  var curDay = 0;
+  var moveOpen = true;
+  var curInfoSub = 'spots';
+  var curSpotDay = 0;
+
+  (function pickDay() {
+    var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    var idx = Math.round((t0 - DAYS[0].date) / 864e5);
+    if (idx >= 0 && idx < DAYS.length) curDay = idx;
+  })();
+
+  /* 구간 이동 안내 카드 생성 */
+  function renderTransit(tr) {
+    if (!tr) return null;
+    var sum = h('summary', null,
+      h('span', { class: 'mtag', text: tr.mode }),
+      tr.lines ? h('span', { style: 'display:inline-flex;gap:4px;flex-wrap:wrap' },
+        tr.lines.map(function (code) {
+          var meta = LINE_META[code] || { label: code, c: 'var(--accent)' };
+          return h('span', { class: 'mline', style: '--lc:' + meta.c, text: meta.label });
+        })
+      ) : null,
+      tr.time ? h('span', { class: 'mtime', text: tr.time }) : null
+    );
+    var ol = h('ol', { class: 'msteps' });
+    (tr.steps || []).forEach(function (st, idx) {
+      ol.append(h('li', null, h('span', { class: 'mnum', text: String(idx + 1) }), h('span', { text: st })));
+    });
+    var body = h('div', { class: 'move-body' },
+      ol,
+      tr.alt ? h('p', { class: 'malt' }, h('b', { text: '여행 팁: ' }), tr.alt) : null,
+      tr.map ? h('a', {
+        class: 'mmap',
+        href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(tr.map),
+        target: '_blank',
+        rel: 'noopener',
+        text: '구글 지도에서 위치 보기 ↗'
+      }) : null
+    );
+    return h('details', { class: 'move', open: moveOpen }, sum, body);
+  }
+
+  /* 1. 일정 렌더링 */
+  function renderPlan() {
+    var days = $('days');
+    days.textContent = '';
+    DAYS.forEach(function (d, i) {
+      days.append(h('button', {
+        type: 'button', class: 'daybtn', style: '--c:var(--l' + (i + 1) + ')',
+        'aria-pressed': String(i === curDay),
+        onclick: function () { curDay = i; renderPlan(); }
+      },
+        h('span', { class: 'dn', text: 'DAY ' + d.no }),
+        h('span', { class: 'dd', text: (d.date.getMonth() + 1) + '/' + d.date.getDate() }),
+        h('span', { class: 'dw', text: WD[d.date.getDay()] })
+      ));
+    });
+
+    var d = DAYS[curDay];
+    var extra = (state.extra[d.no] || []);
+    var stops = d.stops.map(function (s, j) {
+      return { id: 'd' + d.no + 's' + j, t: s.t, tag: s.tag, art: s.art, n: s.n, d: s.d, maps: s.maps || [], transit: s.transit, extra: false };
+    }).concat(extra.map(function (s) {
+      return { id: s.id, t: '직접 추가', tag: '메모 일정', art: 'bazaar', n: s.n, d: '직접 추가한 일정이에요.', maps: [{ label: '구글 지도에서 찾기', q: s.n }], transit: null, extra: true };
+    }));
+
+    var route = h('ol', { class: 'route', style: '--c:var(--l' + d.no + ')' });
+    stops.forEach(function (s) {
+      var done = !!state.checks[s.id];
+      var primaryUrl = (s.maps && s.maps.length)
+        ? ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.maps[0].q))
+        : null;
+      var mapLinks = (s.maps && s.maps.length)
+        ? h('div', { class: 'smaps' }, s.maps.map(function (m) {
+            return h('a', {
+              class: 'smap-chip',
+              href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(m.q),
+              target: '_blank',
+              rel: 'noopener',
+              text: '📍 ' + m.label + ' ↗'
+            });
+          }))
+        : null;
+
+      var card = h('div', { class: 'stop-card' },
+        h('div', { class: 'stop-top' },
+          makeArt(s.art),
+          h('div', { class: 'stop-text' },
+            h('div', { class: 'stime-row' },
+              h('span', { class: 'stime', text: s.t }),
+              s.tag ? h('span', { class: 'sbadge', text: s.tag }) : null
+            ),
+            h('p', { class: 'sname' },
+              primaryUrl
+                ? h('a', { class: 'sname-link', href: primaryUrl, target: '_blank', rel: 'noopener', text: s.n })
+                : s.n
+            ),
+            s.d ? h('p', { class: 'snote', text: s.d }) : null,
+            mapLinks,
+            s.extra ? h('button', {
+              type: 'button', class: 'rm',
+              onclick: function () {
+                state.extra[d.no] = (state.extra[d.no] || []).filter(function (x) { return x.id !== s.id; });
+                delete state.checks[s.id]; save(); renderPlan();
+              }
+            }, '삭제') : null
+          )
+        ),
+        s.transit ? renderTransit(s.transit) : null
+      );
+
+      var li = h('li', { class: 'stop' + (done ? ' done' : '') },
+        h('button', {
+          type: 'button', class: 'dot', 'aria-pressed': String(done),
+          'aria-label': s.n + (done ? ' 체크 해제' : ' 다녀옴으로 체크'),
+          onclick: function () { state.checks[s.id] = !done; save(); renderPlan(); }
+        }),
+        card
+      );
+      route.append(li);
+    });
+
+    var memo = h('textarea', {
+      class: 'in', id: 'memo', rows: '3', placeholder: '확정 호텔명, 집합 시간, 사고 싶은 기념품 등을 적어 두세요',
+      oninput: function (e) { state.memos[d.no] = e.target.value; save(); }
+    });
+    memo.value = state.memos[d.no] || '';
+
+    var addInput = h('input', { class: 'in', id: 'add-stop', type: 'text', placeholder: '일정 추가 (예: 저녁 케밥 특식, 쇼핑)', 'aria-label': '일정 추가' });
+    var addForm = h('form', {
+      class: 'addrow', onsubmit: function (e) {
+        e.preventDefault();
+        var v = addInput.value.trim();
+        if (!v) return;
+        (state.extra[d.no] = state.extra[d.no] || []).push({ id: uid(), n: v });
+        save(); renderPlan();
+      }
+    }, addInput, h('button', { class: 'btn', type: 'submit' }, '추가'));
+
+    var hasTransit = stops.some(function (s) { return !!s.transit; });
+    var toggleBtn = hasTransit ? h('button', {
+      type: 'button', class: 'btn ghost sm',
+      text: moveOpen ? '이동 안내 접기' : '이동 안내 펼치기',
+      onclick: function () { moveOpen = !moveOpen; renderPlan(); }
+    }) : null;
+
+    var detail = $('day-detail');
+    detail.textContent = '';
+    detail.append(h('div', { class: 'panel' },
+      h('div', { class: 'dayhead-row' },
+        h('div', { class: 'dayhead', style: '--c:var(--l' + d.no + ')' },
+          h('p', { class: 'kicker', text: 'DAY ' + d.no + ' · ' + dateText(d.date) }),
+          h('h2', { text: d.title })),
+        toggleBtn),
+      route,
+      addForm,
+      d.tip ? h('p', { class: 'tip' }, h('b', { text: d.tip.l + ': ' }), d.tip.x) : null,
+      h('div', { class: 'field' }, h('label', { for: 'memo', text: '이날의 메모' }), memo)
+    ));
+  }
+
+  /* 헤더 항공·숙소 바인딩 */
+  function bindTrip() {
+    var pairs = [
+      ['f-out', 'v-out', 'out'],
+      ['f-back', 'v-back', 'back'],
+      ['hotel', 'v-hotel', 'hotel']
+    ];
+    pairs.forEach(function (p) {
+      var el = $(p[0]);
+      var view = $(p[1]);
+      var val = (state.trip && state.trip[p[2]]) || '';
+      el.value = val;
+      view.textContent = val || '-';
+      el.addEventListener('input', function () {
+        state.trip[p[2]] = el.value;
+        view.textContent = el.value || '-';
+        save();
+      });
+    });
+
+    var btn = $('trip-edit-btn');
+    var box = $('trip-edit');
+    btn.addEventListener('click', function () {
+      var open = box.hidden;
+      box.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? '완료' : '정보 수정';
+    });
+  }
+
+  /* 2. 준비물 렌더링 */
+  function updatePackProgress() {
+    var ids = [];
+    PACK.forEach(function (g) { g.items.forEach(function (it) { ids.push(it[0]); }); });
+    state.pack.custom.forEach(function (c) { ids.push(c.id); });
+    var done = ids.filter(function (id) { return state.pack.done[id]; }).length;
+    $('pack-count').textContent = done + ' / ' + ids.length + ' 완료';
+    $('pack-bar').style.width = (ids.length ? (done / ids.length) * 100 : 0) + '%';
+  }
+  function packRow(id, text, removable) {
+    var cb = h('input', {
+      type: 'checkbox', id: 'pk-' + id,
+      onchange: function (e) { state.pack.done[id] = e.target.checked; save(); updatePackProgress(); }
+    });
+    cb.checked = !!state.pack.done[id];
+    return h('li', { class: 'item' }, cb, h('label', { for: 'pk-' + id, text: text }),
+      removable ? h('button', {
+        type: 'button', class: 'rm', 'aria-label': text + ' 삭제',
+        onclick: function () {
+          state.pack.custom = state.pack.custom.filter(function (c) { return c.id !== id; });
+          delete state.pack.done[id]; save(); renderPack();
+        }
+      }, '삭제') : null);
+  }
+  function renderPack() {
+    var root = $('pack-groups');
+    root.textContent = '';
+    PACK.forEach(function (g) {
+      var ul = h('ul');
+      g.items.forEach(function (it) { ul.append(packRow(it[0], it[1], false)); });
+      root.append(h('div', { class: 'card group' }, h('h3', { text: g.g }), ul));
+    });
+    if (state.pack.custom.length) {
+      var ul2 = h('ul');
+      state.pack.custom.forEach(function (c) { ul2.append(packRow(c.id, c.text, true)); });
+      root.append(h('div', { class: 'card group' }, h('h3', { text: '직접 추가' }), ul2));
+    }
+    updatePackProgress();
+  }
+  $('pack-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var inp = $('pack-new');
+    var v = inp.value.trim();
+    if (!v) return;
+    state.pack.custom.push({ id: uid(), text: v });
+    inp.value = ''; save(); renderPack();
+  });
+  var resetTimer = null;
+  $('pack-reset').addEventListener('click', function () {
+    var b = $('pack-reset');
+    if (b.dataset.armed === '1') {
+      state.pack.done = {}; save(); renderPack();
+      b.dataset.armed = '0'; b.textContent = '체크 모두 해제';
+      clearTimeout(resetTimer);
+    } else {
+      b.dataset.armed = '1'; b.textContent = '한 번 더 누르면 모두 해제돼요';
+      resetTimer = setTimeout(function () { b.dataset.armed = '0'; b.textContent = '체크 모두 해제'; }, 4000);
+    }
+  });
+
+  /* 3. 정보 탭: 일정별 핵심 명소 가이드 */
+  function renderSpots() {
+    var filters = $('spot-filters');
+    filters.textContent = '';
+    var filterOpts = [{ v: 0, label: '전체 보기' }].concat(SPOTS.map(function (g) {
+      return { v: g.day, label: 'DAY ' + g.day };
+    }));
+    filterOpts.forEach(function (opt) {
+      filters.append(h('button', {
+        type: 'button', class: 'fpill', 'aria-pressed': String(curSpotDay === opt.v),
+        text: opt.label,
+        onclick: function () { curSpotDay = opt.v; renderSpots(); }
+      }));
+    });
+
+    var list = $('spot-list');
+    list.textContent = '';
+    SPOTS.forEach(function (group) {
+      if (curSpotDay !== 0 && group.day !== curSpotDay) return;
+      var wrap = h('div', { class: 'spot-day-group' },
+        h('div', { class: 'spot-day-hd' },
+          h('span', { class: 'spot-day-badge', style: '--c:' + group.color, text: 'DAY ' + group.day }),
+          h('h3', { class: 'spot-day-title', text: group.dayTitle })
+        )
+      );
+      group.items.forEach(function (sp) {
+        var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(sp.map);
+        wrap.append(h('article', { class: 'spot-card' },
+          h('div', { class: 'spot-head' },
+            makeArt(sp.art),
+            h('div', { class: 'spot-names' },
+              h('h4', { text: sp.name }),
+              h('p', { class: 'spot-en', text: sp.en })
+            )
+          ),
+          h('dl', { class: 'spot-meta' },
+            h('div', null, h('dt', { text: '운영 안내' }), h('dd', { text: sp.hours })),
+            h('div', null, h('dt', { text: '입장 · 포함 여부' }), h('dd', { text: sp.fee })),
+            h('div', null, h('dt', { text: '위치 · 권역' }), h('dd', { text: sp.station }))
+          ),
+          h('p', { class: 'spot-desc', text: sp.desc }),
+          h('p', { class: 'spot-tip' }, h('b', { text: '관람 팁: ' }), sp.tip),
+          h('a', { class: 'mmap', href: mapUrl, target: '_blank', rel: 'noopener', text: '구글 지도에서 위치 보기 ↗' })
+        ));
+      });
+      list.append(wrap);
+    });
+  }
+
+  /* 서브뷰 2: 전 일정 식단표 & 일자별·장소별 로컬 간식·쇼핑 리스트 */
+  var MEALS = [
+    { day: 1, color: 'var(--l1)', date: '12/12(토)', city: '인천 → 이스탄불', b: ['기내식', false], l: ['기내식', false], d: ['기내식', false] },
+    { day: 2, color: 'var(--l2)', date: '12/13(일)', city: '카파도키아', b: ['호텔식 (항공 시간 따라 도시락 가능)', false], l: ['현지식 항아리 케밥', true], d: ['호텔식', false] },
+    { day: 3, color: 'var(--l3)', date: '12/14(월)', city: '카파도키아 · 코냐 · 아피온', b: ['호텔식 카흐발트 + 카이막', true], l: ['현지식 괴프테 (미트볼)', false], d: ['호텔식', false] },
+    { day: 4, color: 'var(--l4)', date: '12/15(화)', city: '아피온 · 안탈리아', b: ['호텔식', false], l: ['해안절벽식당 현지식 생선코스요리', true], d: ['호텔식', false] },
+    { day: 5, color: 'var(--l5)', date: '12/16(수)', city: '안탈리아 · 파묵칼레', b: ['호텔식', false], l: ['현지식 피르졸라(양갈비) + 와인 1잔', true], d: ['호텔식', false] },
+    { day: 6, color: 'var(--l6)', date: '12/17(목)', city: '파묵칼레 · 에페소 · 이스탄불', b: ['호텔식', false], l: ['현지식 [한식]', false], d: ['현지식', false] },
+    { day: 7, color: 'var(--l7)', date: '12/18(금)', city: '이스탄불', b: ['호텔식', false], l: ['현지식 루프탑 레스토랑 + 바클라바', true], d: ['현지식 [한식]', false] },
+    { day: 8, color: 'var(--l8)', date: '12/19(토)', city: '이스탄불 → 귀국편', b: ['호텔식', false], l: ['현지식 이스켄데르 케밥', true], d: ['현지식', false] },
+    { day: 9, color: 'var(--l9)', date: '12/20(일)', city: '기내 → 인천(T2) 도착', b: ['기내식', false], l: ['기내식', false], d: ['귀국 후 개별', false] }
+  ];
+
+  var SHOP_GROUPS = [
+    {
+      badge: 'DAY 2',
+      color: 'var(--l2)',
+      place: '카파도키아 · 투라산 와이너리 & 괴레메',
+      items: [
+        ['sh_w1', '카파도키아 로컬 와인 (투라산 와이너리 시음 후 구매)', '와인/주류'],
+        ['sh_w2', '말린 살구 · 무화과 · 볶은 병아리콩(레블레비)', '로컬간식']
+      ]
+    },
+    {
+      badge: 'DAY 3',
+      color: 'var(--l3)',
+      place: '아피온 · 휴게소 & 온천호텔 인근 마트',
+      items: [
+        ['sh2', '카이막 & 천연 벌꿀 (조식 맛보기 및 마트 소포장)', '로컬간식'],
+        ['sh_af1', '아피온 양귀비씨 로쿰(하쉬하쉬) · 현지 수제 과자', '특산물']
+      ]
+    },
+    {
+      badge: 'DAY 4',
+      color: 'var(--l4)',
+      place: '안탈리아 · 구시가지 & 지중해 상점가',
+      items: [
+        ['sh8', '올리브 핸드크림 · 천연 올리브 비누 (달란 등)', '뷰티'],
+        ['sh_an1', '오렌지 · 석류 과일 젤리 & 지중해 허브 향신료', '로컬간식']
+      ]
+    },
+    {
+      badge: 'DAY 5–6',
+      color: 'var(--l5)',
+      place: '파묵칼레 · 에페소 · 이즈미르 휴게소',
+      items: [
+        ['sh7', '장미수 · 장미오일 (이스파르타산 천연 화장품)', '뷰티'],
+        ['sh_pa1', '튀르키예 순면 페슈테말 타월 · 면화 제품', '특산물']
+      ]
+    },
+    {
+      badge: 'DAY 7–8',
+      color: 'var(--l8)',
+      place: '이스탄불 · 그랜드 바자르 & 피에르 로티 · 시내 마트',
+      items: [
+        ['sh1', '로쿰 (Turkish Delight · 피스타치오/석류 맛)', '디저트'],
+        ['sh3', '바클라바 (피스타치오 겹페이스트리 디저트)', '디저트'],
+        ['sh4', '사과차(엘마 차이) · 석류차 · 튀르키예 홍차', '차/음료'],
+        ['sh5', '튀르키예 전통 커피 & 황동 체즈베 포트', '커피'],
+        ['sh6', '석류주스 & 피스타치오 초콜릿 (마트 인기템)', '마트간식'],
+        ['sh9', '나자르 본주우(악마의 눈 부적) · 터키 도자기 마그넷', '기념품']
+      ]
+    }
+  ];
+
+  function updateShopCount() {
+    var ids = [];
+    SHOP_GROUPS.forEach(function (g) { g.items.forEach(function (it) { ids.push(it[0]); }); });
+    ids = ids.concat(state.shop.custom.map(function (c) { return c.id; }));
+    var done = ids.filter(function (id) { return state.shop.done[id]; }).length;
+    $('shop-count').textContent = done + ' / ' + ids.length + ' 완료';
+  }
+  function shopRow(id, text, cat, removable) {
+    var cb = h('input', {
+      type: 'checkbox', id: 'sh-' + id,
+      onchange: function (e) { state.shop.done[id] = e.target.checked; save(); updateShopCount(); }
+    });
+    cb.checked = !!state.shop.done[id];
+    var lbl = h('label', { for: 'sh-' + id }, text, cat ? h('span', { class: 'shop-cat', text: cat }) : null);
+    return h('li', { class: 'item' }, cb, lbl,
+      removable ? h('button', {
+        type: 'button', class: 'rm', 'aria-label': text + ' 삭제',
+        onclick: function () {
+          state.shop.custom = state.shop.custom.filter(function (c) { return c.id !== id; });
+          delete state.shop.done[id]; save(); renderFoodShop();
+        }
+      }, '삭제') : null);
+  }
+  function renderFoodShop() {
+    var sl = $('shop-list');
+    sl.textContent = '';
+    SHOP_GROUPS.forEach(function (g) {
+      var ul = h('ul');
+      g.items.forEach(function (it) { ul.append(shopRow(it[0], it[1], it[2], false)); });
+      sl.append(h('div', { class: 'shop-group' },
+        h('div', { class: 'shop-group-hd' },
+          h('span', { class: 'shop-group-badge', style: '--c:' + g.color, text: g.badge }),
+          h('h4', { class: 'shop-group-title', text: g.place })
+        ),
+        ul
+      ));
+    });
+    if (state.shop.custom.length) {
+      var cul = h('ul');
+      state.shop.custom.forEach(function (c) { cul.append(shopRow(c.id, c.text, '직접추가', true)); });
+      sl.append(h('div', { class: 'shop-group' },
+        h('div', { class: 'shop-group-hd' },
+          h('span', { class: 'shop-group-badge', text: 'MEMO' }),
+          h('h4', { class: 'shop-group-title', text: '직접 추가한 쇼핑 리스트' })
+        ),
+        cul
+      ));
+    }
+    updateShopCount();
+
+    var ml = $('meal-list');
+    ml.textContent = '';
+    MEALS.forEach(function (m) {
+      ml.append(h('article', { class: 'meal-card', style: '--c:' + m.color },
+        h('div', { class: 'meal-hd' },
+          h('span', { class: 'meal-day', text: 'DAY ' + m.day + ' · ' + m.date }),
+          h('span', { class: 'meal-city', text: m.city })
+        ),
+        h('div', { class: 'meal-rows' },
+          h('div', { class: 'meal-row' },
+            h('span', { class: 'meal-tag' + (m.b[1] ? ' sp' : ''), text: m.b[1] ? '조식특식' : '조식' }),
+            h('span', { text: m.b[0] })
+          ),
+          h('div', { class: 'meal-row' },
+            h('span', { class: 'meal-tag' + (m.l[1] ? ' sp' : ''), text: m.l[1] ? '중식특식' : '중식' }),
+            h('span', { text: m.l[0] })
+          ),
+          h('div', { class: 'meal-row' },
+            h('span', { class: 'meal-tag' + (m.d[1] ? ' sp' : ''), text: m.d[1] ? '석식특식' : '석식' }),
+            h('span', { text: m.d[0] })
+          )
+        )
+      ));
+    });
+  }
+  $('shop-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var inp = $('shop-new');
+    var v = inp.value.trim();
+    if (!v) return;
+    state.shop.custom.push({ id: uid(), text: v });
+    inp.value = ''; save(); renderFoodShop();
+  });
+
+  /* 서브뷰 3: 환율 계산기 & 선택관광 유로 합산 */
+  var OPT_TOURS = [
+    { id: 'jeep', day: 'DAY 2', name: '카파도키아 지프사파리 투어 (약 2시간)', price: 80 },
+    { id: 'balloon', day: 'DAY 3', name: '카파도키아 열기구 체험 + 기념 촬영 (약 3시간)', price: 310 },
+    { id: 'night', day: 'DAY 7', name: '이스탄불 야간투어 + 맥주/다과 (약 2시간)', price: 70 }
+  ];
+
+  function fmtNum(n, dec) {
+    if (!isFinite(n)) return '';
+    return dec ? Number(n.toFixed(dec)) : Math.round(n);
+  }
+  function syncFxFromEur(eurVal) {
+    var e = parseFloat(eurVal);
+    if (!isFinite(e)) return;
+    var krw = e * state.fx.eurKrw;
+    var tr = state.fx.tryKrw ? (krw / state.fx.tryKrw) : 0;
+    $('fx-krw').value = fmtNum(krw, 0);
+    $('fx-try').value = fmtNum(tr, 2);
+    updateOptSum();
+  }
+  function syncFxFromTry(tryVal) {
+    var t = parseFloat(tryVal);
+    if (!isFinite(t)) return;
+    var krw = t * state.fx.tryKrw;
+    var eu = state.fx.eurKrw ? (krw / state.fx.eurKrw) : 0;
+    $('fx-krw').value = fmtNum(krw, 0);
+    $('fx-eur').value = fmtNum(eu, 2);
+  }
+  function syncFxFromKrw(krwVal) {
+    var k = parseFloat(krwVal);
+    if (!isFinite(k)) return;
+    var eu = state.fx.eurKrw ? (k / state.fx.eurKrw) : 0;
+    var tr = state.fx.tryKrw ? (k / state.fx.tryKrw) : 0;
+    $('fx-eur').value = fmtNum(eu, 2);
+    $('fx-try').value = fmtNum(tr, 2);
+  }
+  function updateOptSum() {
+    var people = state.fx.people || 4;
+    $('opt-people').textContent = people + '명';
+    var perPerson = 0;
+    OPT_TOURS.forEach(function (o) {
+      if (state.fx.opt[o.id]) perPerson += o.price;
+    });
+    var totalEur = perPerson * people;
+    var totalKrw = Math.round(totalEur * state.fx.eurKrw);
+    $('opt-eur-total').textContent = totalEur.toLocaleString() + ' EUR';
+    $('opt-krw-sub').textContent = '1인 ' + perPerson + '€ × ' + people + '명 · 원화 환산 약 ' + totalKrw.toLocaleString() + '원';
+  }
+  function renderOptList() {
+    var ul = $('opt-list');
+    ul.textContent = '';
+    OPT_TOURS.forEach(function (o) {
+      var cb = h('input', {
+        type: 'checkbox', id: 'opt-' + o.id,
+        onchange: function (e) {
+          state.fx.opt[o.id] = e.target.checked;
+          save();
+          updateOptSum();
+        }
+      });
+      cb.checked = !!state.fx.opt[o.id];
+      ul.append(h('li', { class: 'opt-item' },
+        h('div', { class: 'opt-left' },
+          cb,
+          h('label', { for: 'opt-' + o.id, style: 'cursor:pointer' },
+            h('span', { class: 'sbadge', text: o.day }),
+            ' ',
+            h('strong', { text: o.name })
+          )
+        ),
+        h('span', { style: 'font-family:var(--f-mono);font-weight:600;white-space:nowrap', text: o.price + ' EUR' })
+      ));
+    });
+    updateOptSum();
+  }
+  function fetchLiveRates() {
+    var st = $('fx-status');
+    st.textContent = '최신 환율을 불러오는 중입니다...';
+    fetch('https://open.er-api.com/v6/latest/EUR')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.rates && d.rates.KRW && d.rates.TRY) {
+          state.fx.eurKrw = Number(d.rates.KRW.toFixed(2));
+          state.fx.tryKrw = Number((d.rates.KRW / d.rates.TRY).toFixed(2));
+          state.fx.updatedAt = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+          $('rate-eur').value = state.fx.eurKrw;
+          $('rate-try').value = state.fx.tryKrw;
+          syncFxFromEur($('fx-eur').value || 100);
+          save();
+          st.textContent = '실시간 환율 반영 완료 (' + state.fx.updatedAt + ' 기준 · 직접 수정 가능)';
+        } else {
+          st.textContent = '기본 환율이 적용 중입니다. 아래 입력칸에서 직접 수정할 수 있어요.';
+        }
+      })
+      .catch(function () {
+        st.textContent = '오프라인 기본 환율 적용 중 (아래 입력칸에서 직접 수정 가능)';
+      });
+  }
+  function bindFx() {
+    $('rate-eur').value = state.fx.eurKrw;
+    $('rate-try').value = state.fx.tryKrw;
+    syncFxFromEur($('fx-eur').value || 100);
+
+    $('fx-eur').addEventListener('input', function (e) { syncFxFromEur(e.target.value); });
+    $('fx-try').addEventListener('input', function (e) { syncFxFromTry(e.target.value); });
+    $('fx-krw').addEventListener('input', function (e) { syncFxFromKrw(e.target.value); });
+
+    $('rate-eur').addEventListener('input', function (e) {
+      var v = parseFloat(e.target.value);
+      if (v > 0) { state.fx.eurKrw = v; save(); syncFxFromEur($('fx-eur').value); }
+    });
+    $('rate-try').addEventListener('input', function (e) {
+      var v = parseFloat(e.target.value);
+      if (v > 0) { state.fx.tryKrw = v; save(); syncFxFromEur($('fx-eur').value); }
+    });
+
+    document.querySelectorAll('.fx-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.dataset.eur) {
+          $('fx-eur').value = btn.dataset.eur;
+          syncFxFromEur(btn.dataset.eur);
+        } else if (btn.dataset.try) {
+          $('fx-try').value = btn.dataset.try;
+          syncFxFromTry(btn.dataset.try);
+        }
+      });
+    });
+
+    $('opt-minus').addEventListener('click', function () {
+      state.fx.people = Math.max(1, (state.fx.people || 4) - 1);
+      save(); updateOptSum();
+    });
+    $('opt-plus').addEventListener('click', function () {
+      state.fx.people = Math.min(20, (state.fx.people || 4) + 1);
+      save(); updateOptSum();
+    });
+    $('fx-refresh').addEventListener('click', fetchLiveRates);
+    renderOptList();
+    fetchLiveRates();
+  }
+
+  /* 서브뷰 4: 방문 도시별 실시간 현재 날씨 (Open-Meteo API + 오프라인 폴백) */
+  var WX_CITIES = [
+    { name: '이스탄불', en: 'Istanbul', day: 'DAY 1·6·7·8', lat: 41.0082, lon: 28.9784, fallback: 9, tip: '해협 바람과 겨울비 대비 방수 외투·목도리 필수' },
+    { name: '카파도키아 (괴레메)', en: 'Cappadocia', day: 'DAY 2·3', lat: 38.6431, lon: 34.8289, fallback: 2, tip: '새벽 열기구 탑승 시 영하권! 두꺼운 패딩·장갑·모자 필수' },
+    { name: '콘야', en: 'Konya', day: 'DAY 3', lat: 37.8746, lon: 32.4932, fallback: 3, tip: '아나톨리아 내륙 고원 지대로 일교차가 크고 쌀쌀해요' },
+    { name: '아피온', en: 'Afyonkarahisar', day: 'DAY 3·4', lat: 38.7507, lon: 30.5567, fallback: 3, tip: '온천 호텔 야외 이동 시 겉옷을 꼭 걸치세요' },
+    { name: '안탈리아', en: 'Antalya', day: 'DAY 4·5', lat: 36.8969, lon: 30.7133, fallback: 15, tip: '온화한 지중해 기후! 햇살이 강해 선글라스와 가벼운 외투 추천' },
+    { name: '파묵칼레', en: 'Pamukkale', day: 'DAY 5·6', lat: 37.9204, lon: 29.1211, fallback: 10, tip: '석회붕 맨발 보행 후 발 닦을 수건과 따뜻한 양말을 챙기세요' },
+    { name: '에페소 (셀주크)', en: 'Ephesus', day: 'DAY 6', lat: 37.9497, lon: 27.3639, fallback: 12, tip: '그늘 없는 야외 유적지이므로 겹쳐 입기 좋은 복장이 편해요' }
+  ];
+  var wxLoaded = false;
+
+  function wxDesc(code) {
+    if (code === 0) return '☀️ 맑음';
+    if (code <= 3) return '⛅ 구름 조금';
+    if (code <= 48) return '🌫️ 안개';
+    if (code <= 67) return '🌧️ 비';
+    if (code <= 77) return '❄️ 눈';
+    if (code <= 82) return '🌦️ 소나기';
+    return '⛈️ 뇌우';
+  }
+  function renderWxFallback() {
+    var grid = $('wx-grid');
+    grid.textContent = '';
+    WX_CITIES.forEach(function (c) {
+      grid.append(h('article', { class: 'wx-card' },
+        h('div', { class: 'wx-top' },
+          h('div', null,
+            h('span', { class: 'sbadge', text: c.day }),
+            h('h4', { style: 'font-size:16px;font-weight:800;margin-top:4px', text: c.name }),
+            h('p', { class: 'wx-meta', text: '12월 평균 기온 안내' })
+          ),
+          h('div', { style: 'text-align:right' },
+            h('div', { class: 'wx-temp', text: c.fallback + '°C' }),
+            h('p', { class: 'wx-meta', text: '겨울 기준' })
+          )
+        ),
+        h('p', { class: 'wx-tip', text: c.tip })
+      ));
+    });
+  }
+  function loadWeather() {
+    var st = $('wx-status');
+    var grid = $('wx-grid');
+    st.textContent = '튀르키예 7개 주요 방문 도시의 실시간 날씨를 불러오는 중...';
+    Promise.all(WX_CITIES.map(function (c) {
+      var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon +
+        '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m' +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FIstanbul&forecast_days=4';
+      return fetch(url).then(function (r) { return r.json(); }).then(function (data) {
+        return { city: c, data: data };
+      });
+    }))
+    .then(function (results) {
+      wxLoaded = true;
+      grid.textContent = '';
+      results.forEach(function (item) {
+        var c = item.city;
+        var cur = item.data.current;
+        var daily = item.data.daily;
+        var fc = h('div', { class: 'wx-fc' });
+        for (var i = 0; i < 4; i++) {
+          var dt = new Date(daily.time[i] + 'T00:00:00');
+          var lbl = i === 0 ? '오늘' : ((dt.getMonth() + 1) + '/' + dt.getDate());
+          fc.append(h('div', { class: 'wx-fc-item' },
+            h('div', { style: 'font-weight:700', text: lbl }),
+            h('div', { style: 'margin:2px 0', text: wxDesc(daily.weather_code[i]).split(' ')[0] }),
+            h('div', { style: 'font-family:var(--f-mono);font-size:11px', text: Math.round(daily.temperature_2m_min[i]) + '°/' + Math.round(daily.temperature_2m_max[i]) + '°' })
+          ));
+        }
+        grid.append(h('article', { class: 'wx-card' },
+          h('div', { class: 'wx-top' },
+            h('div', null,
+              h('span', { class: 'sbadge', text: c.day }),
+              h('h4', { style: 'font-size:16px;font-weight:800;margin-top:4px', text: c.name }),
+              h('p', { class: 'wx-meta', text: wxDesc(cur.weather_code) + ' · 바람 ' + Math.round(cur.wind_speed_10m) + 'km/h' })
+            ),
+            h('div', { style: 'text-align:right' },
+              h('div', { class: 'wx-temp', text: Math.round(cur.temperature_2m) + '°C' }),
+              h('p', { class: 'wx-meta', text: '체감 ' + Math.round(cur.apparent_temperature) + '°C' })
+            )
+          ),
+          fc,
+          h('p', { class: 'wx-tip', text: c.tip })
+        ));
+      });
+      st.textContent = '실시간 현지 날씨 업데이트 완료 (' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + ' 기준)';
+    })
+    .catch(function () {
+      st.textContent = '실시간 날씨 연결이 원활하지 않아 12월 평균 기온 가이드를 표시합니다.';
+      renderWxFallback();
+    });
+  }
+  $('wx-refresh').addEventListener('click', function () {
+    wxLoaded = false;
+    loadWeather();
+  });
+
+  function switchInfoSub(sub) {
+    curInfoSub = sub;
+    ['spots', 'food', 'fx', 'weather'].forEach(function (k) {
+      var btn = $('sub-' + k);
+      var box = $('info-' + k);
+      if (btn) btn.setAttribute('aria-pressed', String(k === sub));
+      if (box) box.hidden = k !== sub;
+    });
+    if (sub === 'weather' && !wxLoaded) loadWeather();
+  }
+  ['spots', 'food', 'fx', 'weather'].forEach(function (k) {
+    var btn = $('sub-' + k);
+    if (btn) btn.addEventListener('click', function () { switchInfoSub(k); });
+  });
+
+  /* 하단 메인 탭 전환 */
+  function switchTab(tab) {
+    curTab = tab;
+    ['plan', 'pack', 'info'].forEach(function (t) {
+      var p = $('panel-' + t);
+      var b = $('tab-' + t);
+      if (p) p.hidden = t !== tab;
+      if (b) b.setAttribute('aria-current', t === tab ? 'page' : 'false');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('.tab-btn').forEach(function (b) {
+    b.addEventListener('click', function () { switchTab(b.dataset.tab); });
+  });
+
+  /* 초기 실행 */
+  try {
+    renderDday();
+    bindTrip();
+    renderPlan();
+    renderPack();
+    renderSpots();
+    renderFoodShop();
+    bindFx();
+  } catch (err) {
+    console.error('Init error:', err);
+  }
+})();
+</script>
+</body>
+</html>
