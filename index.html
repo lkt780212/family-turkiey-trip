@@ -300,8 +300,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .stripe { display: flex; height: 5px; position: relative; z-index: 1; }
 .stripe i { flex: 1; }
 
-/* 공통 레이아웃 및 컴포넌트 */
-main { padding-block: 20px 110px; }
+/* 공통 레이아웃 및 컴포넌트 (하단 여백 바 높이만큼 하단 패딩 확보) */
+main { padding-block: 20px 168px; }
 .panel { display: flex; flex-direction: column; gap: 18px; }
 .panel[hidden] { display: none !important; }
 .card {
@@ -1281,7 +1281,7 @@ textarea.in { resize: vertical; min-height: 84px; }
   border-radius: 8px;
 }
 
-/* 하단 고정 4탭 네비게이션 (일정 · 지도 · 준비물 · 정보) */
+/* 하단 고정 4탭 네비게이션 (일정 · 지도 · 준비물 · 정보) + 하단 배너 전용 여백 바 */
 .tabs {
   position: fixed;
   left: 0;
@@ -1290,7 +1290,6 @@ textarea.in { resize: vertical; min-height: 84px; }
   z-index: 20;
   background: var(--surface);
   border-top: 1px solid var(--rule);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .tabs .wrap {
   display: grid;
@@ -1298,6 +1297,30 @@ textarea.in { resize: vertical; min-height: 84px; }
   gap: 4px;
   padding-top: 6px;
   padding-bottom: 6px;
+}
+.tabs-safe-bar {
+  height: calc(54px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--sign-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+}
+.tabs-safe-inner {
+  width: 100%;
+  max-width: 752px;
+  margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+  display: flex;
+  align-items: center;
+}
+.tabs-safe-label {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--sign-muted);
 }
 .tab-btn {
   display: flex;
@@ -1643,7 +1666,7 @@ textarea.in { resize: vertical; min-height: 84px; }
 
 </main>
 
-<!-- 하단 고정 네비게이션 (일정 · 지도 · 준비물 · 정보) -->
+<!-- 하단 고정 네비게이션 (일정 · 지도 · 준비물 · 정보) + 하단 배너 전용 여백 바 -->
 <nav class="tabs" aria-label="주요 메뉴">
   <div class="wrap">
     <button type="button" class="tab-btn" id="tab-plan" data-tab="plan" aria-current="page">
@@ -1666,6 +1689,11 @@ textarea.in { resize: vertical; min-height: 84px; }
       <span>정보</span>
       <span class="ti">INFO</span>
     </button>
+  </div>
+  <div class="tabs-safe-bar" aria-hidden="true">
+    <div class="tabs-safe-inner">
+      <span class="tabs-safe-label">HA's FAMILY · TURKIYE 2026</span>
+    </div>
   </div>
 </nav>
 
