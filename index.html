@@ -6,7 +6,7 @@
 <title>HA's Family 튀르키예 일주</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
-/* 전체 테마 및 디자인 토큰: 상단 보딩패스 헤더, 하단 3개 탭(일정·준비물·정보), 일자별 노선도 타임라인 + 미니 일러스트 카드 */
+/* 전체 테마 및 디자인 토큰: 상단 보딩패스 헤더, 하단 4개 탭(일정·지도·준비물·정보), 일자별 노선도 타임라인 + 미니 일러스트 카드 */
 :root {
   color-scheme: light;
   box-sizing: border-box;
@@ -585,6 +585,7 @@ textarea.in { resize: vertical; min-height: 84px; }
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
 }
 .smap-chip:hover {
   border-color: var(--accent);
@@ -713,7 +714,158 @@ textarea.in { resize: vertical; min-height: 84px; }
   word-break: keep-all;
 }
 
-/* 준비물 탭 스타일 (다른 메뉴와 통일된 카드·배지·일러스트 디자인) */
+/* 지도 탭 스타일 (자체 내장 고해상도 튀르키예 벡터 지도 & 실시간 GPS 내 위치) */
+.map-shell {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: #CBE4EE;
+  touch-action: none;
+  user-select: none;
+}
+:root[data-theme="dark"] .map-shell { background: #102833; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .map-shell { background: #102833; }
+}
+#turkey-svg {
+  display: block;
+  width: 100%;
+  height: clamp(275px, 46vw, 415px);
+  cursor: grab;
+}
+#turkey-svg:active { cursor: grabbing; }
+.tmap-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tmap-ctrl-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--f-mono);
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+}
+.tmap-ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tmap-badge-bar {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.tmap-mini-tag {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(18, 38, 43, 0.82);
+  color: #F3F6F5;
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+.tmap-selected-card {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--sc, var(--accent));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.map-loc-banner {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.day-dot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.day-dot-pill i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dc, var(--accent));
+  display: inline-block;
+}
+.day-dot-pill[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.map-legend-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 540px) {
+  .map-legend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--dc, var(--accent));
+  text-align: left;
+  cursor: pointer;
+}
+.legend-item:hover { border-color: var(--accent); }
+.legend-item.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* 준비물 탭 스타일 */
 .prog {
   height: 8px;
   border-radius: 99px;
@@ -1129,7 +1281,7 @@ textarea.in { resize: vertical; min-height: 84px; }
   border-radius: 8px;
 }
 
-/* 하단 고정 3탭 네비게이션 */
+/* 하단 고정 4탭 네비게이션 (일정 · 지도 · 준비물 · 정보) */
 .tabs {
   position: fixed;
   left: 0;
@@ -1142,7 +1294,7 @@ textarea.in { resize: vertical; min-height: 84px; }
 }
 .tabs .wrap {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
   padding-top: 6px;
   padding-bottom: 6px;
@@ -1158,12 +1310,12 @@ textarea.in { resize: vertical; min-height: 84px; }
   border-radius: 10px;
   background: transparent;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
 }
 .tab-btn svg { width: 20px; height: 20px; }
-.tab-btn .ti { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .08em; opacity: .75; }
+.tab-btn .ti { font-family: var(--f-mono); font-size: 9px; letter-spacing: .08em; opacity: .75; }
 .tab-btn[aria-current="page"] {
   background: var(--accent-soft);
   color: var(--accent);
@@ -1253,7 +1405,55 @@ textarea.in { resize: vertical; min-height: 84px; }
     <div id="day-detail"></div>
   </section>
 
-  <!-- 탭 2: 준비물 체크리스트 -->
+  <!-- 탭 2: 전체 도시 루트 지도 (자체 내장 고해상도 벡터 지도 & 실시간 GPS 내 위치) -->
+  <section id="panel-map" class="panel" aria-label="전체 여행 지도" hidden>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <div class="map-toolbar">
+        <div>
+          <p class="kicker">TURKIYE ROUTE MAP · 1일차 ~ 9일차 전 일정</p>
+          <h2 class="h" style="margin-top:2px">전체 방문 도시 & 일자별 컬러 루트</h2>
+          <p class="note" style="margin-top:2px">1일차부터 9일차까지 고유 색으로 도시와 이동 경로가 표시되며, 내 현재 위치도 확인할 수 있습니다.</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="smap-chip" id="map-locate-btn">📍 내 현재 위치 표시</button>
+          <button type="button" class="fpill" id="map-fit-all" aria-pressed="false">전체 보기</button>
+        </div>
+      </div>
+
+      <div id="map-loc-banner" class="map-loc-banner" hidden>
+        <span id="map-loc-text">위치를 확인하는 중입니다...</span>
+        <a id="map-gmaps-near" class="smap-chip" href="https://www.google.com/maps" target="_blank" rel="noopener">구글 지도 앱 열기 ↗</a>
+      </div>
+
+      <div id="map-day-filters" class="spot-filters" role="group" aria-label="일차별 루트 강조 필터"></div>
+    </div>
+
+    <div class="map-shell">
+      <div class="tmap-controls" aria-label="지도 확대 축소">
+        <button type="button" class="tmap-ctrl-btn" id="map-zoom-in" title="확대">+</button>
+        <button type="button" class="tmap-ctrl-btn" id="map-zoom-out" title="축소">−</button>
+        <button type="button" class="tmap-ctrl-btn" id="map-zoom-reset" title="원래 크기로">⟲</button>
+      </div>
+      <div id="turkey-map" role="region" aria-label="튀르키예 방문 도시 일주 지도"></div>
+      <div class="tmap-badge-bar" aria-hidden="true">
+        <span class="tmap-mini-tag">━ 전용버스 이동</span>
+        <span class="tmap-mini-tag">┄ 직항·국내선 항공</span>
+        <span class="tmap-mini-tag">드래그·확대 가능</span>
+      </div>
+    </div>
+
+    <div class="tmap-selected-card" id="map-selected-card"></div>
+
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+        <h3 class="h" style="font-size:15.5px">1일차 ~ 9일차 일자별 루트 & 컬러 범례</h3>
+        <span class="kicker">DAY 1 → DAY 9 전 일정</span>
+      </div>
+      <div class="map-legend-grid" id="map-legend-list"></div>
+    </div>
+  </section>
+
+  <!-- 탭 3: 준비물 체크리스트 -->
   <section id="panel-pack" class="panel" aria-label="여행 준비물" hidden>
     <div class="seg" role="group" aria-label="준비물 보기 필터">
       <button type="button" id="pview-all" aria-pressed="true">전체 준비물</button>
@@ -1301,10 +1501,10 @@ textarea.in { resize: vertical; min-height: 84px; }
       </form>
     </div>
 
-    <p class="tip"><b>수하물 핵심 체크:</b> ① 카파도키아(VF3170)·이즈미르(VF3069) 국내선 2회 탑승 시 위탁수하물 무료 한도는 <b>15kg</b>입니다. ② 보조배터리·전자담배·라이터는 위탁수하물에 넣을 수 없으니 반드시 <b>기내 가방</b>에 챙기세요.</p>
+    <p class="tip"><b>수하물 핵심 체크:</b> ① 카파도키아(VF3170)·이즈미르(VF3069) 국내선 2회 탑승 시 위탁수하물 무료 한도는 <b>15kg</b>입니다. ② 보조배터리·전자담배·라이터는 위탁수하물에 넣지 말고 반드시 <b>기내 가방</b>에 챙기세요.</p>
   </section>
 
-  <!-- 탭 3: 여행 정보 (4개 하위 메뉴) -->
+  <!-- 탭 4: 여행 정보 (4개 하위 메뉴) -->
   <section id="panel-info" class="panel" aria-label="여행 정보" hidden>
     <div class="seg" role="group" aria-label="여행 정보 하위 메뉴">
       <button type="button" id="sub-spots" aria-pressed="true">일정별 핵심 명소 가이드</button>
@@ -1443,13 +1643,18 @@ textarea.in { resize: vertical; min-height: 84px; }
 
 </main>
 
-<!-- 하단 고정 네비게이션 -->
+<!-- 하단 고정 네비게이션 (일정 · 지도 · 준비물 · 정보) -->
 <nav class="tabs" aria-label="주요 메뉴">
   <div class="wrap">
     <button type="button" class="tab-btn" id="tab-plan" data-tab="plan" aria-current="page">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
       <span>일정</span>
       <span class="ti">PLAN</span>
+    </button>
+    <button type="button" class="tab-btn" id="tab-map" data-tab="map" aria-current="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+      <span>지도</span>
+      <span class="ti">MAP</span>
     </button>
     <button type="button" class="tab-btn" id="tab-pack" data-tab="pack" aria-current="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -2027,7 +2232,7 @@ textarea.in { resize: vertical; min-height: 84px; }
           art: 'mevlana', name: '메블라나 박물관 & 아피온 온천호텔', en: 'Mevlâna Museum & Afyon Thermal Hotel',
           hours: '09:00 – 17:00', fee: '일정 포함', station: '콘야 · 아피온카라히사르',
           desc: '튀르키예 수피즘 메블라나 교단의 본산지인 콘야 메블라나 박물관을 관람한 뒤, 양귀비 꽃의 도시 아피온 온천호텔에서 온천욕으로 휴식해요.',
-          tip: '메블라나 영묘 내부 입장 시 덧신을 착용하며, 온천호텔 수영장 이용 시 수영복과 수모가 필요해요.',
+          tip: '메블라나 영묘 내부 입장 시 덧신을 착용하며, 온천호텔 수영장 이용 시 수영복과 수모를 지참하세요.',
           map: 'Mevlana Museum Konya'
         }
       ]
@@ -2043,11 +2248,11 @@ textarea.in { resize: vertical; min-height: 84px; }
           map: 'Antalya Kaleici Cliff Restaurant'
         },
         {
-          art: 'arch', name: '하드리아누스의 문 & 이블리탑', en: 'Hadrian\'s Gate & Yivli Minaret',
+          art: 'arch', name: '하드리아누스의 문 & 이블리탑', en: "Hadrian's Gate & Yivli Minaret",
           hours: '상시 개방', fee: '일정 포함', station: '안탈리아 구시가지(칼레이치)',
           desc: '로마 황제 하드리아누스를 기리기 위한 대리석 개선문과 \'틈이 있다\'는 뜻의 푸른 빛이 감도는 안탈리아의 상징 이블리탑을 둘러봐요.',
           tip: '구시가지 골목은 둥근 자갈길이 많아 발목이 편한 운동화를 신으면 산책하기 훨씬 좋아요.',
-          map: 'Hadrian\'s Gate Antalya'
+          map: "Hadrian's Gate Antalya"
         },
         {
           art: 'cruise', name: '[스페셜포함] 안탈리아 유람선', en: 'Antalya Marina Boat Tour',
@@ -2150,7 +2355,7 @@ textarea.in { resize: vertical; min-height: 84px; }
     }
   ];
 
-  /* 2. 준비물 카테고리별 세부 체크리스트 (33개 디테일 항목) */
+  /* 준비물 카테고리별 세부 체크리스트 (33개 디테일 항목) */
   var PACK = [
     {
       id: 'docs',
@@ -2354,6 +2559,7 @@ textarea.in { resize: vertical; min-height: 84px; }
   /* 현재 상태 변수 */
   var curTab = 'plan';
   var curDay = 0;
+  var curMapDay = 0;
   var moveOpen = true;
   var curPackMode = 'all';
   var curPackCat = 'all';
@@ -2546,7 +2752,654 @@ textarea.in { resize: vertical; min-height: 84px; }
     });
   }
 
-  /* 2. 준비물 렌더링 (필터 + 카테고리 카드 + 세부 메모 + 진행률) */
+  /* 2. 전체 도시 루트 지도 (자체 내장 고해상도 벡터 지도 · API 키 불필요) */
+  var DAY_COLORS = [
+    '',
+    'var(--l1)',
+    'var(--l2)',
+    'var(--l3)',
+    'var(--l4)',
+    'var(--l5)',
+    'var(--l6)',
+    'var(--l7)',
+    'var(--l8)',
+    'var(--l9)'
+  ];
+
+  /* 지도 위 방문 거점 노드 (1일차~9일차 모든 일차 반영) */
+  var ROUTE_CITIES = [
+    {
+      id: 'icn', dayPin: '1·9', dayPrefix: '1·9일차', name: '인천공항 T2 (ICN)',
+      dayLabel: 'DAY 1 출국 · DAY 9 귀국', dateRange: '12/12(토) · 12/20(일)',
+      days: [1, 8, 9], fixedPt: { x: 78, y: 40 }, lat: 37.4602, lng: 126.4407,
+      hex: 'var(--l9)', dayColors: ['var(--l1)', 'var(--l9)'],
+      spots: 'DAY 1(12/12 13:55) 아시아나 OZ0551 출국 → DAY 9(12/20 13:55) 대한항공 KE0956 인천 T2 귀국 도착',
+      query: 'Incheon International Airport Terminal 2'
+    },
+    {
+      id: 'ist', dayPin: '1·6~8', dayPrefix: '1·6~8일차', name: '이스탄불 (Istanbul)',
+      dayLabel: 'DAY 1 · 6 · 7 · 8', dateRange: '12/12, 12/17~19',
+      days: [1, 2, 6, 7, 8], lat: 41.0082, lng: 28.9784,
+      hex: 'var(--l7)', dayColors: ['var(--l1)', 'var(--l7)', 'var(--l8)'],
+      spots: 'DAY 1 입국 · DAY 6 국내선 복귀 · DAY 7 돌마바흐체 궁전/성 소피아/블루 모스크/보스포러스 전세선 · DAY 8 톱카프 궁전/그랜드 바자르/피에르 로티 후 출국',
+      query: 'Sultanahmet Istanbul'
+    },
+    {
+      id: 'asr', dayPin: '2', dayPrefix: '2일차', name: '카이세리 (Kayseri)',
+      dayLabel: 'DAY 2 국내선', dateRange: '12/13(일)',
+      days: [2], lat: 38.7704, lng: 35.4954,
+      hex: 'var(--l2)', dayColors: ['var(--l2)'],
+      spots: 'DAY 2 이스탄불발 국내선 항공[VF3170] 도착 후 전용버스(약 1시간)로 카파도키아 이동',
+      query: 'Kayseri Erkilet Airport'
+    },
+    {
+      id: 'cap', dayPin: '2~3', dayPrefix: '2~3일차', name: '카파도키아 (Cappadocia)',
+      dayLabel: 'DAY 2~3', dateRange: '12/13(일)~14(월)',
+      days: [2, 3], lat: 38.6431, lng: 34.8289,
+      hex: 'var(--l2)', dayColors: ['var(--l2)', 'var(--l3)'],
+      spots: 'DAY 2 괴레메 야외 박물관/파샤바/우츠히사르/로즈밸리/와이너리/동굴 호텔 · DAY 3 새벽 열기구(선택)/데린구유 지하도시',
+      query: 'Goreme Cappadocia'
+    },
+    {
+      id: 'kya', dayPin: '3', dayPrefix: '3일차', name: '콘야 (Konya)',
+      dayLabel: 'DAY 3 경유', dateRange: '12/14(월)',
+      days: [3], lat: 37.8746, lng: 32.4932,
+      hex: 'var(--l3)', dayColors: ['var(--l3)'],
+      spots: 'DAY 3 카파도키아에서 전용버스 이동(약 3시간 30분) · 튀르키예 수피즘 본산지 메블라나 박물관 관람',
+      query: 'Mevlana Museum Konya'
+    },
+    {
+      id: 'afy', dayPin: '3~4', dayPrefix: '3~4일차', name: '아피온 (Afyon)',
+      dayLabel: 'DAY 3~4', dateRange: '12/14(월)~15(화)',
+      days: [3, 4], lat: 38.7507, lng: 30.5567,
+      hex: 'var(--l3)', dayColors: ['var(--l3)', 'var(--l4)'],
+      spots: 'DAY 3 콘야에서 이동(약 3시간) 후 아피온 온천호텔 숙박 · DAY 4 조식 후 아피온 시내 간단관광',
+      query: 'Afyonkarahisar Turkey'
+    },
+    {
+      id: 'ayt', dayPin: '4~5', dayPrefix: '4~5일차', name: '안탈리아 (Antalya)',
+      dayLabel: 'DAY 4~5', dateRange: '12/15(화)~16(수)',
+      days: [4, 5], lat: 36.8969, lng: 30.7133,
+      hex: 'var(--l4)', dayColors: ['var(--l4)', 'var(--l5)'],
+      spots: 'DAY 4 아피온에서 이동(약 4시간) · 해안절벽식당/하드리아누스의 문/이블리탑/안탈리아 유람선 · DAY 5 파묵칼레로 이동',
+      query: 'Kaleici Antalya'
+    },
+    {
+      id: 'dnz', dayPin: '5~6', dayPrefix: '5~6일차', name: '파묵칼레 (Pamukkale)',
+      dayLabel: 'DAY 5~6', dateRange: '12/16(수)~17(목)',
+      days: [5, 6], lat: 37.9204, lng: 29.1211,
+      hex: 'var(--l5)', dayColors: ['var(--l5)', 'var(--l6)'],
+      spots: 'DAY 5 파묵칼레 석회붕/히에라폴리스/카트투어/온천호텔 숙박 · DAY 6 에페소로 이동',
+      query: 'Pamukkale Thermal Pools'
+    },
+    {
+      id: 'eph', dayPin: '6', dayPrefix: '6일차', name: '에페소 (Ephesus)',
+      dayLabel: 'DAY 6 유적', dateRange: '12/17(목)',
+      days: [6], lat: 37.9497, lng: 27.3639,
+      hex: 'var(--l6)', dayColors: ['var(--l6)'],
+      spots: 'DAY 6 파묵칼레에서 이동(약 2시간 30분) · 에페소 대극장/셀수스 도서관/하드리아누스 신전/사도요한의 교회',
+      query: 'Ephesus Ancient City Turkey'
+    },
+    {
+      id: 'izm', dayPin: '6', dayPrefix: '6일차', name: '이즈미르 (Izmir)',
+      dayLabel: 'DAY 6 국내선', dateRange: '12/17(목)',
+      days: [6], lat: 38.4237, lng: 27.1428,
+      hex: 'var(--l6)', dayColors: ['var(--l6)'],
+      spots: 'DAY 6 에페소에서 전용버스 이동(약 1시간) · 이즈미르 공항 국내선[VF3069] 탑승 후 이스탄불 복귀',
+      query: 'Izmir Adnan Menderes Airport'
+    }
+  ];
+
+  /* 하단 범례 리스트: 1일차부터 9일차까지 빠짐없이 전 일정 수록 */
+  var DAY_LEGEND_ITEMS = [
+    {
+      day: 1, cityId: 'ist', color: 'var(--l1)',
+      badge: 'DAY 1 · 12/12(토)',
+      title: '1일차 · 인천 출발 → 이스탄불 도착',
+      desc: '13:55 인천(T2) 아시아나 OZ0551 출발 → 20:05 이스탄불 공항(IST) 입국 및 호텔 휴식'
+    },
+    {
+      day: 2, cityId: 'cap', color: 'var(--l2)',
+      badge: 'DAY 2 · 12/13(일)',
+      title: '2일차 · 이스탄불 → 카이세리 → 카파도키아',
+      desc: '국내선[VF3170] 카이세리 도착 → 항아리 케밥 · 괴레메 야외 박물관 · 파샤바 · 우츠히사르 · 로즈밸리 · 와이너리 · 동굴 호텔'
+    },
+    {
+      day: 3, cityId: 'afy', color: 'var(--l3)',
+      badge: 'DAY 3 · 12/14(월)',
+      title: '3일차 · 카파도키아 → 콘야 → 아피온',
+      desc: '새벽 열기구(선택) · 카흐발트+카이막 · 데린구유 지하도시 → 콘야 메블라나 박물관 → 아피온 온천호텔 숙박'
+    },
+    {
+      day: 4, cityId: 'ayt', color: 'var(--l4)',
+      badge: 'DAY 4 · 12/15(화)',
+      title: '4일차 · 아피온 → 안탈리아 지중해 투어',
+      desc: '아피온 시내 간단관광 → 해안절벽식당 생선코스요리 · 하드리아누스의 문 · 이블리탑 · 안탈리아 유람선'
+    },
+    {
+      day: 5, cityId: 'dnz', color: 'var(--l5)',
+      badge: 'DAY 5 · 12/16(수)',
+      title: '5일차 · 안탈리아 → 파묵칼레 석회붕',
+      desc: '파묵칼레 이동 → 피르졸라(양갈비)+와인 · 파묵칼레 석회붕 · 히에라폴리스 · 카트투어 · 온천호텔 숙박'
+    },
+    {
+      day: 6, cityId: 'eph', color: 'var(--l6)',
+      badge: 'DAY 6 · 12/17(목)',
+      title: '6일차 · 파묵칼레 → 에페소 → 이즈미르 → 이스탄불',
+      desc: '에페소 고대도시(대극장·셀수스 도서관) · 사도요한의 교회 → 이즈미르 공항 국내선[VF3069] 이스탄불 복귀'
+    },
+    {
+      day: 7, cityId: 'ist', color: 'var(--l7)',
+      badge: 'DAY 7 · 12/18(금)',
+      title: '7일차 · 이스탄불 핵심 궁전·사원·전세선',
+      desc: '돌마바흐체 궁전(내부) · 히포드럼 · 성 소피아 성당(내부) · 블루 모스크 · 루프탑 특식 · 보스포러스 전세선 유람 · 야간투어(선택)'
+    },
+    {
+      day: 8, cityId: 'ist', color: 'var(--l8)',
+      badge: 'DAY 8 · 12/19(토)',
+      title: '8일차 · 이스탄불 구시가지 → 귀국편 출발',
+      desc: '고고학 박물관 · 톱카프 궁전 · 이스켄데르 케밥 · 그랜드 바자르 · 피에르 로티 언덕(케이블카+커피) → 21:55 대한항공 KE0956 출국'
+    },
+    {
+      day: 9, cityId: 'icn', color: 'var(--l9)',
+      badge: 'DAY 9 · 12/20(일)',
+      title: '9일차 · 기내 비행 → 인천공항(T2) 귀국 도착',
+      desc: '대한항공 KE0956 기내 휴식 및 기내식 → 13:55 인천국제공항 제2여객터미널(T2) 도착 및 해산'
+    }
+  ];
+
+  var DAY_ROLE_MAP = {
+    1: { start: ['icn'], stay: ['ist'], primary: 'ist' },
+    2: { start: ['ist'], stay: ['asr', 'cap'], primary: 'cap' },
+    3: { start: ['cap'], stay: ['kya', 'afy'], primary: 'afy' },
+    4: { start: ['afy'], stay: ['ayt'], primary: 'ayt' },
+    5: { start: ['ayt'], stay: ['dnz'], primary: 'dnz' },
+    6: { start: ['dnz'], stay: ['eph', 'izm', 'ist'], primary: 'eph' },
+    7: { start: [], stay: ['ist'], primary: 'ist' },
+    8: { start: ['ist'], stay: ['icn'], primary: 'ist' },
+    9: { start: ['ist'], stay: ['icn'], primary: 'icn' }
+  };
+
+  var ROUTE_LEGS = [
+    { fromId: 'icn', toId: 'ist', color: 'var(--l1)', dash: '6 5', curve: -18, days: [1] },
+    { fromId: 'ist', toId: 'asr', color: 'var(--l2)', dash: '7 5', curve: -34, days: [2] },
+    { fromId: 'asr', toId: 'cap', color: 'var(--l2)', dash: '', curve: 0, days: [2] },
+    { fromId: 'cap', toId: 'kya', color: 'var(--l3)', dash: '', curve: 0, days: [3] },
+    { fromId: 'kya', toId: 'afy', color: 'var(--l3)', dash: '', curve: 0, days: [3] },
+    { fromId: 'afy', toId: 'ayt', color: 'var(--l4)', dash: '', curve: 0, days: [4] },
+    { fromId: 'ayt', toId: 'dnz', color: 'var(--l5)', dash: '', curve: 0, days: [5] },
+    { fromId: 'dnz', toId: 'eph', color: 'var(--l6)', dash: '', curve: 0, days: [6] },
+    { fromId: 'eph', toId: 'izm', color: 'var(--l6)', dash: '', curve: 0, days: [6] },
+    { fromId: 'izm', toId: 'ist', color: 'var(--l6)', dash: '7 5', curve: -22, days: [6] },
+    { fromId: 'ist', toId: 'icn', color: 'var(--l8)', dayColorMap: { 8: 'var(--l8)', 9: 'var(--l9)' }, dash: '6 5', curve: 22, days: [8, 9] }
+  ];
+
+  var mapState = {
+    selectedId: 'ist',
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    myGps: null
+  };
+
+  function resolveCssColor(cssVal) {
+    if (!cssVal || cssVal.indexOf('var(') !== 0) return cssVal || '#0A6C68';
+    var varName = cssVal.slice(4, -1).trim();
+    var computed = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+    return computed || '#0A6C68';
+  }
+
+  function calcDistKm(lat1, lon1, lat2, lon2) {
+    var R = 6371;
+    var dLat = (lat2 - lat1) * Math.PI / 180;
+    var dLon = (lon2 - lon1) * Math.PI / 180;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+  }
+
+  function projectLatLng(lat, lng) {
+    var x = ((lng - 25.0) / 20.2) * 880;
+    var y = ((42.6 - lat) / 7.2) * 420;
+    return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
+  }
+
+  function getCityNode(id) {
+    for (var i = 0; i < ROUTE_CITIES.length; i++) {
+      if (ROUTE_CITIES[i].id === id) return ROUTE_CITIES[i];
+    }
+    return ROUTE_CITIES[1];
+  }
+
+  function getNodePt(node) {
+    if (node.fixedPt) return node.fixedPt;
+    return projectLatLng(node.lat, node.lng);
+  }
+
+  function renderSelectedCityCard() {
+    var box = $('map-selected-card');
+    if (!box) return;
+    var city = getCityNode(mapState.selectedId);
+    var gUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(city.query);
+
+    if (curMapDay > 0 && DAYS[curMapDay - 1]) {
+      var d = DAYS[curMapDay - 1];
+      var dayColor = DAY_COLORS[d.no];
+      var stopsSummary = d.stops.map(function (st) { return st.n; }).join(' → ');
+      var btnCityLabel = city.id === 'icn' ? '인천공항 T2' : city.name.split(' ')[0];
+      box.style.setProperty('--sc', dayColor);
+      box.textContent = '';
+      box.append(
+        h('div', { style: 'min-width:0;flex:1' },
+          h('div', { style: 'display:flex;align-items:center;gap:6px;flex-wrap:wrap' },
+            h('span', { class: 'pack-badge', style: '--c:' + dayColor, text: 'DAY ' + d.no + ' · ' + (d.date.getMonth() + 1) + '/' + d.date.getDate() + '(' + WD[d.date.getDay()] + ')' }),
+            h('strong', { style: 'font-size:15px', text: d.title })
+          ),
+          h('p', { class: 'note', style: 'margin-top:5px;font-size:12.5px;line-height:1.5', text: stopsSummary })
+        ),
+        h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap' },
+          h('button', {
+            type: 'button', class: 'smap-chip',
+            text: 'DAY ' + d.no + ' 상세 일정 보기',
+            onclick: function () {
+              curDay = d.no - 1;
+              renderPlan();
+              switchTab('plan');
+            }
+          }),
+          h('a', {
+            class: 'smap-chip', href: gUrl, target: '_blank', rel: 'noopener',
+            text: btnCityLabel + ' 지도 ↗'
+          })
+        )
+      );
+      return;
+    }
+
+    var badgeDay = city.days.indexOf(curDay + 1) !== -1 ? (curDay + 1) : city.days[0];
+    box.style.setProperty('--sc', city.hex);
+    box.textContent = '';
+    box.append(
+      h('div', { style: 'min-width:0;flex:1' },
+        h('div', { style: 'display:flex;align-items:center;gap:6px;flex-wrap:wrap' },
+          h('span', { class: 'pack-badge', style: '--c:' + city.hex, text: city.dayLabel + ' (' + city.dateRange + ')' }),
+          h('strong', { style: 'font-size:15px', text: (city.dayPrefix ? city.dayPrefix + ' · ' : '') + city.name })
+        ),
+        h('p', { class: 'note', style: 'margin-top:4px;font-size:12.5px;line-height:1.5', text: city.spots })
+      ),
+      h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap' },
+        h('button', {
+          type: 'button', class: 'smap-chip',
+          text: 'DAY ' + badgeDay + ' 일정으로 이동',
+          onclick: function () {
+            curDay = badgeDay - 1;
+            renderPlan();
+            switchTab('plan');
+          }
+        }),
+        h('a', {
+          class: 'smap-chip', href: gUrl, target: '_blank', rel: 'noopener',
+          text: '구글 지도 ↗'
+        })
+      )
+    );
+  }
+
+  function renderTurkeyMap() {
+    var container = $('turkey-map');
+    if (!container) return;
+
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+      (!document.documentElement.getAttribute('data-theme') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+    var seaFill = isDark ? '#102833' : '#CBE4EE';
+    var landFill = isDark ? '#1D3338' : '#F6F4EC';
+    var landStroke = isDark ? '#38545B' : '#B7C4BE';
+    var neighborFill = isDark ? '#16282C' : '#E7EAE6';
+    var lakeFill = isDark ? '#153846' : '#B7DCEB';
+    var gridColor = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(18,38,43,0.06)';
+    var seaLabelColor = isDark ? '#6BA3B8' : '#4C7E94';
+
+    var w = 880 / mapState.zoom;
+    var hgt = 420 / mapState.zoom;
+    var vx = Math.max(-80, Math.min(880 - w + 80, (880 - w) / 2 + mapState.panX));
+    var vy = Math.max(-50, Math.min(420 - hgt + 50, (420 - hgt) / 2 + mapState.panY));
+
+    var legsSvg = ROUTE_LEGS.map(function (leg) {
+      var n1 = getCityNode(leg.fromId);
+      var n2 = getCityNode(leg.toId);
+      var p1 = getNodePt(n1);
+      var p2 = getNodePt(n2);
+      var active = curMapDay === 0 || leg.days.indexOf(curMapDay) !== -1;
+      var op = active ? '0.95' : '0.16';
+      var sw = active ? '4' : '2.2';
+      var rawCol = (curMapDay > 0 && leg.dayColorMap && leg.dayColorMap[curMapDay])
+        ? leg.dayColorMap[curMapDay]
+        : (curMapDay > 0 && active ? DAY_COLORS[curMapDay] : leg.color);
+      var strokeCol = resolveCssColor(rawCol);
+      var dash = leg.dash ? ' stroke-dasharray="' + leg.dash + '"' : '';
+
+      var ax = 0, ay = 0, angle = 0, pathMarkup = '';
+      if (leg.curve) {
+        var cx = (p1.x + p2.x) / 2;
+        var cy = (p1.y + p2.y) / 2 + leg.curve;
+        var t = 0.56;
+        ax = (1 - t) * (1 - t) * p1.x + 2 * (1 - t) * t * cx + t * t * p2.x;
+        ay = (1 - t) * (1 - t) * p1.y + 2 * (1 - t) * t * cy + t * t * p2.y;
+        var dx = 2 * (1 - t) * (cx - p1.x) + 2 * t * (p2.x - cx);
+        var dy = 2 * (1 - t) * (cy - p1.y) + 2 * t * (p2.y - cy);
+        angle = Math.atan2(dy, dx) * 180 / Math.PI;
+        pathMarkup = '<path d="M ' + p1.x + ' ' + p1.y + ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + p2.x + ' ' + p2.y + '" fill="none" stroke="' + strokeCol + '" stroke-width="' + sw + '" stroke-opacity="' + op + '"' + dash + ' stroke-linecap="round"/>';
+      } else {
+        var lt = 0.58;
+        ax = p1.x + (p2.x - p1.x) * lt;
+        ay = p1.y + (p2.y - p1.y) * lt;
+        angle = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI;
+        pathMarkup = '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y + '" stroke="' + strokeCol + '" stroke-width="' + sw + '" stroke-opacity="' + op + '" stroke-linecap="round"/>';
+      }
+      var arrowMarkup = active
+        ? '<polygon points="-5,-4.2 6.5,0 -5,4.2" fill="' + strokeCol + '" stroke-width="0.9" stroke="#FFFFFF" transform="translate(' + ax.toFixed(1) + ',' + ay.toFixed(1) + ') rotate(' + angle.toFixed(1) + ')"/>'
+        : '';
+      return pathMarkup + arrowMarkup;
+    }).join('');
+
+    /* DAY 7 보스포러스 해협 전세선 순환 유람 루프 표시 */
+    var istPt = getNodePt(getCityNode('ist'));
+    var day7Active = curMapDay === 0 || curMapDay === 7;
+    var day7Col = resolveCssColor('var(--l7)');
+    var bosphorusLoopSvg =
+      '<g style="opacity:' + (day7Active ? '0.95' : '0.18') + '">' +
+      '<ellipse cx="' + (istPt.x + 15) + '" cy="' + (istPt.y - 10) + '" rx="17" ry="11" fill="none" stroke="' + day7Col + '" stroke-width="' + (curMapDay === 7 ? '3.5' : '2.2') + '" stroke-dasharray="4 3"/>' +
+      (curMapDay === 7
+        ? '<rect x="' + (istPt.x + 26) + '" y="' + (istPt.y - 23) + '" width="102" height="19" rx="9.5" fill="' + day7Col + '" stroke="#FFFFFF" stroke-width="1.2"/>' +
+          '<text x="' + (istPt.x + 77) + '" y="' + (istPt.y - 10.5) + '" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans KR, sans-serif" font-size="10" font-weight="700">보스포러스 전세선</text>'
+        : '') +
+      '</g>';
+
+    var labelOffsets = {
+      'icn': { dx: 0, dy: 24 },
+      'ist': { dx: -38, dy: -21 },
+      'asr': { dx: 36, dy: -20 },
+      'cap': { dx: -30, dy: 24 },
+      'kya': { dx: 8, dy: 24 },
+      'afy': { dx: 0, dy: -22 },
+      'ayt': { dx: 0, dy: 24 },
+      'dnz': { dx: 12, dy: 25 },
+      'eph': { dx: -14, dy: 25 },
+      'izm': { dx: -24, dy: -22 }
+    };
+
+    var roleInfo = curMapDay > 0 ? DAY_ROLE_MAP[curMapDay] : null;
+
+    var markersSvg = ROUTE_CITIES.map(function (c) {
+      var pt = getNodePt(c);
+      var isStartOnly = roleInfo && roleInfo.start.indexOf(c.id) !== -1 && roleInfo.stay.indexOf(c.id) === -1;
+      var isStay = roleInfo ? roleInfo.stay.indexOf(c.id) !== -1 : (c.days.indexOf(curMapDay) !== -1);
+      var active = curMapDay === 0 || isStartOnly || isStay;
+      var selected = mapState.selectedId === c.id;
+      var op = active ? '1' : '0.24';
+
+      var pinText = curMapDay > 0 ? String(curMapDay) : c.dayPin;
+      var isWidePin = pinText.length >= 4;
+      var r = isWidePin ? (selected ? 16 : 14) : (selected ? 14 : 11.5);
+      var pinFontSize = isWidePin ? '9' : (pinText.length >= 3 ? '9.8' : '11');
+
+      var activeHex = curMapDay > 0 ? DAY_COLORS[curMapDay] : c.hex;
+      var pinCol = resolveCssColor(activeHex);
+      var off = labelOffsets[c.id] || { dx: 0, dy: -22 };
+      var shortName = c.id === 'icn' ? '인천(T2)' : c.name.split(' ')[0];
+      var roleTag = '';
+      if (curMapDay > 0) {
+        if (isStartOnly) roleTag = ' · 출발';
+        else if (curMapDay === 1 && c.id === 'ist') roleTag = ' · 도착';
+        else if (curMapDay === 9 && c.id === 'icn') roleTag = ' · 귀국';
+      }
+      var pillLabel = shortName + roleTag;
+      var pillW = pillLabel.length * 9.5 + 18;
+      var pillX = pt.x + off.dx - pillW / 2;
+      var pillY = pt.y + off.dy - 10;
+
+      var multiRing = '';
+      if (curMapDay === 0 && c.dayColors && c.dayColors.length > 1) {
+        var secondCol = resolveCssColor(c.dayColors[1]);
+        multiRing = '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="' + (r + 3.5) + '" fill="none" stroke="' + secondCol + '" stroke-width="2.5" stroke-dasharray="14 8"/>';
+      }
+
+      var circleFill = isStartOnly ? '#FFFFFF' : pinCol;
+      var circleStroke = isStartOnly ? pinCol : '#FFFFFF';
+      var textFill = isStartOnly ? pinCol : '#FFFFFF';
+
+      return '<g class="svg-city-pin" data-id="' + c.id + '" style="cursor:pointer;opacity:' + op + '">' +
+        (selected ? '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="' + (r + 8) + '" fill="' + pinCol + '" fill-opacity="0.25"/>' : '') +
+        multiRing +
+        '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="' + r + '" fill="' + circleFill + '" stroke="' + circleStroke + '" stroke-width="2.8"/>' +
+        '<text x="' + pt.x + '" y="' + (pt.y + 3.6) + '" text-anchor="middle" fill="' + textFill + '" font-family="IBM Plex Mono, monospace" font-size="' + pinFontSize + '" font-weight="700">' + pinText + '</text>' +
+        '<rect x="' + pillX + '" y="' + pillY + '" width="' + pillW + '" height="20" rx="10" fill="' + (selected && !isStartOnly ? pinCol : 'rgba(18,38,43,0.9)') + '" stroke="' + (isStartOnly ? pinCol : '#FFFFFF') + '" stroke-width="1.3"/>' +
+        '<text x="' + (pt.x + off.dx) + '" y="' + (pillY + 13.5) + '" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans KR, sans-serif" font-size="10.5" font-weight="700">' + pillLabel + '</text>' +
+      '</g>';
+    }).join('');
+
+    var gpsSvg = '';
+    if (mapState.myGps && mapState.myGps.inTurkey) {
+      var gp = projectLatLng(mapState.myGps.lat, mapState.myGps.lng);
+      gpsSvg =
+        '<g>' +
+        '<circle cx="' + gp.x + '" cy="' + gp.y + '" r="18" fill="#2563EB" fill-opacity="0.26"/>' +
+        '<circle cx="' + gp.x + '" cy="' + gp.y + '" r="8" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"/>' +
+        '<rect x="' + (gp.x - 32) + '" y="' + (gp.y - 28) + '" width="64" height="18" rx="9" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>' +
+        '<text x="' + gp.x + '" y="' + (gp.y - 16) + '" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans KR, sans-serif" font-size="10" font-weight="700">내 현재 위치</text>' +
+        '</g>';
+    }
+
+    container.innerHTML =
+      '<svg id="turkey-svg" viewBox="' + vx.toFixed(1) + ' ' + vy.toFixed(1) + ' ' + w.toFixed(1) + ' ' + hgt.toFixed(1) + '" preserveAspectRatio="xMidYMid slice">' +
+      '<rect x="-120" y="-80" width="1120" height="580" fill="' + seaFill + '"/>' +
+      '<g stroke="' + gridColor + '" stroke-width="1">' +
+      '<line x1="0" y1="84" x2="880" y2="84"/><line x1="0" y1="168" x2="880" y2="168"/><line x1="0" y1="252" x2="880" y2="252"/><line x1="0" y1="336" x2="880" y2="336"/>' +
+      '<line x1="176" y1="0" x2="176" y2="420"/><line x1="352" y1="0" x2="352" y2="420"/><line x1="528" y1="0" x2="528" y2="420"/><line x1="704" y1="0" x2="704" y2="420"/>' +
+      '</g>' +
+      '<path d="M -80 -40 L 145 -40 L 132 36 L 82 42 L 45 68 L 28 112 L -80 112 Z" fill="' + neighborFill + '" stroke="' + landStroke + '" stroke-width="1.2"/>' +
+      '<path d="M 721 63 L 880 -20 L 960 -20 L 960 440 L 479 440 L 479 385 L 484 350 L 566 338 L 706 321 L 836 309 L 841 169 L 806 87 Z" fill="' + neighborFill + '" stroke="' + landStroke + '" stroke-width="1.2"/>' +
+      '<path d="M 132 36 L 179 80 L 173 93 L 165 95 L 109 93 L 91 117 L 52 149 L 74 117 L 47 109 L 45 68 L 82 42 Z" fill="' + landFill + '" stroke="' + landStroke + '" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<path d="M 181 81 L 245 78 L 295 67 L 370 50 L 442 34 L 494 76 L 565 92 L 641 93 L 721 63 L 806 87 L 841 169 L 828 245 L 836 309 L 706 321 L 566 338 L 484 350 L 479 385 L 464 385 L 468 338 L 425 344 L 388 367 L 340 384 L 305 353 L 249 334 L 222 362 L 200 373 L 179 349 L 113 344 L 105 325 L 122 308 L 94 298 L 98 276 L 57 249 L 93 243 L 74 192 L 83 178 L 50 182 L 61 143 L 129 131 L 169 130 L 213 107 Z" fill="' + landFill + '" stroke="' + landStroke + '" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<path d="M 358 408 L 414 394 L 395 412 L 362 414 Z" fill="' + neighborFill + '" stroke="' + landStroke + '" stroke-width="1.2"/>' +
+      '<ellipse cx="366" cy="224" rx="13" ry="19" fill="' + lakeFill + '" stroke="' + landStroke + '" stroke-width="1"/>' +
+      '<path d="M 762 238 Q 782 214 804 226 Q 796 248 766 246 Z" fill="' + lakeFill + '" stroke="' + landStroke + '" stroke-width="1"/>' +
+      '<text x="410" y="22" text-anchor="middle" fill="' + seaLabelColor + '" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" letter-spacing="3">흑해 · BLACK SEA</text>' +
+      '<text x="275" y="405" text-anchor="middle" fill="' + seaLabelColor + '" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" letter-spacing="3">지중해 · MEDITERRANEAN SEA</text>' +
+      '<text x="36" y="292" text-anchor="middle" fill="' + seaLabelColor + '" font-family="Noto Sans KR, sans-serif" font-size="10" font-weight="700" transform="rotate(-75 36 292)">에게해 · AEGEAN</text>' +
+      bosphorusLoopSvg +
+      legsSvg +
+      markersSvg +
+      gpsSvg +
+      '</svg>';
+
+    var svg = $('turkey-svg');
+    if (svg) {
+      svg.querySelectorAll('.svg-city-pin').forEach(function (pin) {
+        pin.addEventListener('click', function (e) {
+          e.stopPropagation();
+          mapState.selectedId = pin.getAttribute('data-id');
+          renderTurkeyMap();
+          renderSelectedCityCard();
+          renderMapUI();
+        });
+      });
+      bindSvgPanZoom(svg);
+    }
+  }
+
+  function bindSvgPanZoom(svg) {
+    var dragging = false;
+    var startX = 0;
+    var startY = 0;
+    var origPanX = 0;
+    var origPanY = 0;
+
+    svg.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.svg-city-pin')) return;
+      dragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      origPanX = mapState.panX;
+      origPanY = mapState.panY;
+      if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+    });
+    svg.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var rect = svg.getBoundingClientRect();
+      var scaleX = (880 / mapState.zoom) / (rect.width || 1);
+      var scaleY = (420 / mapState.zoom) / (rect.height || 1);
+      mapState.panX = origPanX - (e.clientX - startX) * scaleX;
+      mapState.panY = origPanY - (e.clientY - startY) * scaleY;
+      var w = 880 / mapState.zoom;
+      var hgt = 420 / mapState.zoom;
+      var vx = Math.max(-80, Math.min(880 - w + 80, (880 - w) / 2 + mapState.panX));
+      var vy = Math.max(-50, Math.min(420 - hgt + 50, (420 - hgt) / 2 + mapState.panY));
+      svg.setAttribute('viewBox', vx.toFixed(1) + ' ' + vy.toFixed(1) + ' ' + w.toFixed(1) + ' ' + hgt.toFixed(1));
+    });
+    svg.addEventListener('pointerup', function () { dragging = false; });
+    svg.addEventListener('pointercancel', function () { dragging = false; });
+  }
+
+  function renderMapUI() {
+    var filters = $('map-day-filters');
+    filters.textContent = '';
+    filters.append(h('button', {
+      type: 'button', class: 'fpill', 'aria-pressed': String(curMapDay === 0),
+      text: '전체 루트',
+      onclick: function () {
+        curMapDay = 0;
+        renderMapUI();
+        renderTurkeyMap();
+        renderSelectedCityCard();
+      }
+    }));
+    DAYS.forEach(function (d) {
+      filters.append(h('button', {
+        type: 'button', class: 'day-dot-pill',
+        style: '--dc:' + DAY_COLORS[d.no],
+        'aria-pressed': String(curMapDay === d.no),
+        onclick: function () {
+          curMapDay = d.no;
+          if (DAY_ROLE_MAP[d.no] && DAY_ROLE_MAP[d.no].primary) {
+            mapState.selectedId = DAY_ROLE_MAP[d.no].primary;
+          }
+          renderMapUI();
+          renderTurkeyMap();
+          renderSelectedCityCard();
+        }
+      }, h('i'), h('span', { text: 'DAY ' + d.no })));
+    });
+
+    /* 하단 범례: 1일차 ~ 9일차 전 일정(7·8·9일차 포함) 모두 표시 */
+    var legend = $('map-legend-list');
+    legend.textContent = '';
+    DAY_LEGEND_ITEMS.forEach(function (item) {
+      var isDaySelected = curMapDay === item.day || (curMapDay === 0 && mapState.selectedId === item.cityId && item.day <= 6);
+      var dimmed = curMapDay > 0 && curMapDay !== item.day;
+
+      legend.append(h('button', {
+        type: 'button',
+        class: 'legend-item' + (isDaySelected ? ' active' : ''),
+        style: '--dc:' + item.color + (dimmed ? ';opacity:0.42' : ''),
+        onclick: function () {
+          curMapDay = item.day;
+          mapState.selectedId = item.cityId;
+          renderMapUI();
+          renderTurkeyMap();
+          renderSelectedCityCard();
+        }
+      },
+        h('div', { style: 'min-width:0' },
+          h('div', { style: 'display:flex;align-items:center;gap:6px;flex-wrap:wrap' },
+            h('span', { class: 'pack-badge', style: '--c:' + item.color, text: item.badge }),
+            h('strong', { style: 'font-size:13.5px', text: item.title })
+          ),
+          h('p', { class: 'note', style: 'margin-top:4px;font-size:12px', text: item.desc })
+        ),
+        h('span', { style: 'font-size:12px;color:var(--accent);font-weight:700;white-space:nowrap', text: curMapDay === item.day ? '선택됨' : '보기' })
+      ));
+    });
+  }
+
+  function locateUserOnMap() {
+    var banner = $('map-loc-banner');
+    var txt = $('map-loc-text');
+    var link = $('map-gmaps-near');
+    banner.hidden = false;
+
+    if (!navigator.geolocation) {
+      txt.textContent = '이 브라우저에서는 위치 확인 기능을 지원하지 않습니다.';
+      return;
+    }
+    txt.textContent = '현재 GPS 위치를 확인하는 중입니다...';
+    navigator.geolocation.getCurrentPosition(
+      function (pos) {
+        var lat = pos.coords.latitude;
+        var lng = pos.coords.longitude;
+        var inTurkey = lat >= 35.4 && lat <= 42.6 && lng >= 25.0 && lng <= 45.2;
+
+        mapState.myGps = { lat: lat, lng: lng, inTurkey: inTurkey };
+
+        var nearest = getCityNode('ist');
+        var minD = Infinity;
+        ROUTE_CITIES.forEach(function (c) {
+          if (c.id === 'icn') return;
+          var d = calcDistKm(lat, lng, c.lat, c.lng);
+          if (d < minD) { minD = d; nearest = c; }
+        });
+
+        if (inTurkey) {
+          var pt = projectLatLng(lat, lng);
+          mapState.zoom = 1.6;
+          mapState.panX = pt.x - 440;
+          mapState.panY = pt.y - 210;
+          txt.textContent = '📍 현지 위치 표시 완료! 가장 가까운 여행지: ' + nearest.name + ' (약 ' + minD.toLocaleString() + 'km)';
+        } else {
+          mapState.zoom = 1;
+          mapState.panX = 0;
+          mapState.panY = 0;
+          txt.textContent = '📍 현재 위치 확인됨 (출국 전) · 첫 도착지 이스탄불까지 직선 약 ' + minD.toLocaleString() + 'km';
+        }
+        link.href = 'https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lng;
+        renderTurkeyMap();
+      },
+      function () {
+        txt.textContent = '위치 권한이 차단되었거나 확인할 수 없습니다. 브라우저 위치 권한을 허용해 주세요.';
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }
+
+  $('map-zoom-in').addEventListener('click', function () {
+    mapState.zoom = Math.min(3.2, Number((mapState.zoom + 0.4).toFixed(1)));
+    renderTurkeyMap();
+  });
+  $('map-zoom-out').addEventListener('click', function () {
+    mapState.zoom = Math.max(1, Number((mapState.zoom - 0.4).toFixed(1)));
+    if (mapState.zoom === 1) { mapState.panX = 0; mapState.panY = 0; }
+    renderTurkeyMap();
+  });
+  $('map-zoom-reset').addEventListener('click', function () {
+    mapState.zoom = 1;
+    mapState.panX = 0;
+    mapState.panY = 0;
+    renderTurkeyMap();
+  });
+  $('map-fit-all').addEventListener('click', function () {
+    curMapDay = 0;
+    mapState.zoom = 1;
+    mapState.panX = 0;
+    mapState.panY = 0;
+    renderMapUI();
+    renderTurkeyMap();
+    renderSelectedCityCard();
+  });
+  $('map-locate-btn').addEventListener('click', locateUserOnMap);
+
+  /* 3. 준비물 렌더링 (필터 + 카테고리 카드 + 세부 메모 + 진행률) */
   function getAllPackEntries() {
     var list = [];
     PACK.forEach(function (g) {
@@ -2751,7 +3604,7 @@ textarea.in { resize: vertical; min-height: 84px; }
     }
   });
 
-  /* 3. 정보 탭: 일정별 핵심 명소 가이드 */
+  /* 4. 정보 탭: 일정별 핵심 명소 가이드 */
   function renderSpots() {
     var filters = $('spot-filters');
     filters.textContent = '';
@@ -3206,12 +4059,16 @@ textarea.in { resize: vertical; min-height: 84px; }
   /* 하단 메인 탭 전환 */
   function switchTab(tab) {
     curTab = tab;
-    ['plan', 'pack', 'info'].forEach(function (t) {
+    ['plan', 'map', 'pack', 'info'].forEach(function (t) {
       var p = $('panel-' + t);
       var b = $('tab-' + t);
       if (p) p.hidden = t !== tab;
       if (b) b.setAttribute('aria-current', t === tab ? 'page' : 'false');
     });
+    if (tab === 'map') {
+      renderTurkeyMap();
+      renderSelectedCityCard();
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   document.querySelectorAll('.tab-btn').forEach(function (b) {
@@ -3223,6 +4080,9 @@ textarea.in { resize: vertical; min-height: 84px; }
     renderDday();
     bindTrip();
     renderPlan();
+    renderMapUI();
+    renderTurkeyMap();
+    renderSelectedCityCard();
     renderPack();
     renderSpots();
     renderFoodShop();
